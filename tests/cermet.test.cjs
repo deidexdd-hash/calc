@@ -39,7 +39,7 @@ function loadCalculator(){
   const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
   const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInContext(script,ctx,{filename:'index.html'});
-  const api=vm.runInContext('({app, materialList, CERMET_ROWS, cermetCandidates, cermetValues, calcDisk, addCermetMaterials})',ctx);
+  const api=vm.runInContext('({app, materialList, CERMET_ROWS, cermetCandidates, cermetValues, calcDisk, addCermetMaterials, formatTime})',ctx);
   api.addCermetMaterials();
   const app=api.app;
   app.mode='circular'; app.isPipe=false;
@@ -48,6 +48,7 @@ function loadCalculator(){
   get('sizeInput').value='100'; get('wallInput').value='10'; get('bladeDiaInput').value='350';
   get('zManualInput').value=''; get('rpmManualInput').value=''; get('corrRange').value='0';
   get('diskToolSelect').value='cermet';
+  get('cermetCorrTarget').value='both';
   function select(name){
     const mat=api.materialList.find(m => m.name === name);
     assert.ok(mat, `Material ${name} is absent`);
@@ -92,7 +93,7 @@ test('exact grades take precedence over aliases; an alias and a missing grade ar
 
 test('manual correction changes the two starting parameters and manually specified RPM controls feed', () => {
   const c=loadCalculator(); c.get('corrRange').value='10';
-  let d=c.select('45'); assert.equal(d.vc,127); assert.equal(d.fz,.077); assert.equal(d.rpm,115.05);
+  let d=c.select('45'); assert.equal(d.vc,126.5); assert.match(d.correctionInfo, /Vf.*\+21%/); assert.equal(d.fz,.077); assert.equal(d.rpm,115.05);
   c.get('rpmManualInput').value='100'; c.app.calculate(); d=c.app._last;
   assert.equal(d.rpm,100); assert.equal(d.vc,109.96); assert.equal(d.vf,308);
   assert.ok(d.alerts.some(a=>a.text.includes('Обороты заданы вручную')));
@@ -106,8 +107,10 @@ test('all 61 source rows use their own Vc/fz, and calculated feed, time and actu
       const d=c.calcDisk('circular','Легированная',100,false,0,350,0,{cermet:{row,match:'марка'},cermetVariant:variant});
       assert.equal(d.vc,params.vc,`row ${row.row}, ${variant} speed`);
       assert.equal(d.fz,params.fz,`row ${row.row}, ${variant} feed per tooth`);
-      assert.ok(Math.abs(d.vf-d.fz*d.rpm*d.toolParamVal)<0.01,`row ${row.row}, ${variant} feed`);
-      assert.ok(Math.abs(d.timeMin-100/d.vf)<1e-10,`row ${row.row}, ${variant} time`);
+      const exactRpm=params.vc*1000/(Math.PI*350);
+      const exactFeed=params.fz*d.toolParamVal*exactRpm;
+      assert.equal(d.vf,Number(exactFeed.toPrecision(5)),`row ${row.row}, ${variant} feed`);
+      assert.ok(Math.abs(d.timeMin-100/exactFeed)<1e-10,`row ${row.row}, ${variant} time`);
       for(const v of d.variants.list){
         assert.ok(Math.abs(v.actualZi-d.variants.L*v.Z/(Math.PI*350))<1e-10);
         assert.equal(v.Z%2,0);
@@ -129,4 +132,76 @@ test('a variant with an unexplained parenthesized value is labeled as unspecifie
   assert.equal(c.app._last.fz,.07);
   assert.match(c.app._last.sourceInfo,/условие в таблице не указано/);
   assert.match(c.get('cermetVariantHint').textContent,/условие в таблице не указано/);
+});
+
+test('the 2024 workbook solid blank example matches the cached values in D13:F17', () => {
+  const c=loadCalculator();
+  const mode={cermet:{row:{...c.cermetCandidates('45')[0].row,vc:[65],fz:[.035]},match:'марка'}};
+  const calc=z=>c.calcDisk('circular','Углеродистая',130,false,0,800,0,{...mode,z});
+  const auto=calc(0);
+  assert.deepEqual(Array.from(auto.variants.list,v=>v.Z),[58,78,98]);
+  assert.equal(auto.toolParamVal,68);
+  assert.ok(Math.abs(auto.vf-61.553187)<.001);
+  assert.ok(Math.abs(auto.timeMin*60-126.719677)<.001);
+  const own=calc(50);
+  assert.ok(Math.abs(own.vf-45.259696)<.001);
+  assert.ok(Math.abs(own.timeMin*60-172.338761)<.001);
+  assert.equal(own.variants.opt.label,'Заданный диск');
+});
+
+test('each calculated disc can be entered manually and carries a contact advisory if outside the guide', () => {
+  const c=loadCalculator();
+  for(const tool of ['cermet','tct']){
+    c.get('diskToolSelect').value=tool;
+    c.get('zManualInput').value='';
+    const auto=c.select('45');
+    assert.equal(auto.variants.opt.label,'Расчётный диск');
+    for(const v of auto.variants.list){
+      c.get('zManualInput').value=v.Z; c.app.calculate();
+      const own=c.app._last;
+      assert.equal(own.toolParamVal,v.Z);
+      assert.equal(own.vf,v.vf); assert.ok(Math.abs(own.timeMin*60-v.tSec)<1e-8);
+      assert.equal(own.variants.opt.label,'Заданный диск');
+      assert.equal(own.alerts.some(a=>a.type==='warning' && /контакт/.test(a.text)),v.outsideGuide);
+    }
+    assert.equal(auto.variants.list[2].outsideGuide,true);
+  }
+});
+
+test('thick-wall tubes use the tube sheet contact geometry and round the selected Z down', () => {
+  const c=loadCalculator(); const mode=c.cermetCandidates('45')[0];
+  const d=c.calcDisk('circular','Углеродистая',71,true,10,315,0,{cermet:mode});
+  const R=157.5, r=35.5, b=R-r+10;
+  const arc=2*R*Math.acos((R*R+b*b-r*r)/(2*R*b));
+  assert.ok(Math.abs(d.variants.L-arc)<1e-9);
+  assert.deepEqual(Array.from(d.variants.list,v=>v.Z),[56,74,92]);
+  assert.equal(d.toolParamVal,64);
+  assert.equal(d.teethWall,null);
+  assert.ok(Math.abs(d.timeMin-71/(.07*64*115000/(315*Math.PI)))<1e-10);
+});
+
+test('individual corrections affect only the selected quantity, including with fixed spindle speed', () => {
+  const c=loadCalculator(); c.get('corrRange').value='20';
+  for(const [target,vc,fz,vf] of [['fz',115,.084,351.41],['vc',138,.07,351.41],['both',138,.084,421.70]]){
+    c.get('cermetCorrTarget').value=target;
+    const d=c.select('45');
+    assert.equal(d.vc,vc); assert.equal(d.fz,fz); assert.equal(d.vf,vf);
+    assert.equal(c.app.snapshot().corrTarget,target);
+  }
+  c.get('cermetCorrTarget').value='vc'; c.get('rpmManualInput').value='100,25';
+  const d=c.select('45'); assert.equal(d.rpm,100.25); assert.equal(d.vf,280.7);
+  assert.match(d.correctionInfo,/\+0%/);
+  assert.match(c.app.resultText(),/фиксированные обороты/);
+});
+
+test('source selection, input validity, time carry and unsupported wall thickness', () => {
+  const c=loadCalculator();
+  c.get('diskToolSelect').value=''; assert.equal(c.select('45'),null); assert.match(c.app.emptyMessage,/материал зуба/);
+  c.get('diskToolSelect').value='cermet';
+  for(const bad of ['40,4','40x']){
+    c.get('zManualInput').value=bad; assert.equal(c.select('45'),null); assert.match(c.app.emptyMessage,/целое/);
+  }
+  assert.equal(c.formatTime(59.6/60),'1:00');
+  const mode=c.cermetCandidates('45')[0];
+  assert.equal(c.calcDisk('circular','Углеродистая',71,true,3,315,0,{cermet:mode}).error,true);
 });

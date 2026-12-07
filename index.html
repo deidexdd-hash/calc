@@ -251,6 +251,9 @@ html[data-theme=light] input[type=range]::-webkit-slider-thumb{box-shadow:0 1px 
 .input-box input::placeholder{color:var(--text3);opacity:.55;font-weight:500}
 .input-box .ib-hint{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.3}
 .tip-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:var(--radius-sm);padding:10px 12px;margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--text2)}
+#steel45Catalogs summary{cursor:pointer;font-weight:700;color:var(--text)}
+#steel45Catalogs a{color:var(--blue)}
+#steel45Catalogs ul{padding-left:1.5em}
 .tip-card b{color:var(--text);display:block;margin-bottom:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .act-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .act-btn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:12px 10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-height:46px}
@@ -375,7 +378,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
       </div>
     </div>
     <div class="header-right">
-      <span class="ver-chip">v10.16</span>
+      <span class="ver-chip">v10.17</span>
       <button id="themeBtn" class="hdr-btn" title="Светлая / тёмная тема" aria-label="Тема">☀</button>
       <button id="resetBtn" title="Сброс">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
@@ -429,10 +432,11 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
         <div class="opt-card hidden" id="diskToolCard">
           <label class="opt-title" for="diskToolSelect">Материал режущей части диска</label>
           <select id="diskToolSelect" class="pitch-select">
+            <option value="">Выберите материал зуба…</option>
             <option value="tct">Твёрдый сплав TCT — база калькулятора</option>
             <option value="cermet">CERMET — таблица Excel</option>
           </select>
-          <div class="opt-sub" id="diskToolHint">Для диска CERMET выберите таблицу Excel. Режимы зависят от марки и состояния материала.</div>
+          <div class="opt-sub" id="diskToolHint">CERMET использует режимы по марке из Excel. Для твёрдого сплава TCT доступна оценка по группе стали.</div>
         </div>
 
         <div class="section-label">Материал <span class="hint" id="matCountHint">· AISI / EN / DIN</span></div>
@@ -532,6 +536,14 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
             <span class="corr-title">Ручная корректировка</span>
             <span class="corr-val" id="corrValueDisplay">0%</span>
           </div>
+          <div id="cermetCorrCard" class="hidden">
+            <label for="cermetCorrTarget" class="opt-title">Применять процент к</label>
+            <select id="cermetCorrTarget" class="pitch-select">
+              <option value="both">Vc и fz</option>
+              <option value="fz">Подаче на зуб fz</option>
+              <option value="vc">Скорости резания Vc</option>
+            </select>
+          </div>
           <div class="corr-ctrl">
             <button class="step-btn" id="corrMinus" aria-label="Минус 1%">−</button>
             <input type="range" id="corrRange" aria-label="Ручная корректировка, %" min="-20" max="20" value="0" step="1"/>
@@ -557,7 +569,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
         </div>
 
         <div id="results">
-          <div class="res-title">Рекомендуемые режимы резания</div>
+          <div class="res-title" id="resTitle">Рекомендуемые режимы резания</div>
           <div class="series-card">
             <div class="series-top">
               <div>
@@ -595,7 +607,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
               <div class="metric-unit">мм/зуб</div>
             </div>
             <div class="metric-card time-card">
-              <div class="metric-label">Время реза</div>
+              <div class="metric-label" id="timeLabel">Время реза</div>
               <span class="metric-val" id="resTime">—</span>
               <div class="metric-unit">мин : сек</div>
               <div class="metric-sub" id="resRPM"></div>
@@ -626,7 +638,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
           </div>
 
           <div class="variants-wrap hidden" id="variantsWrap">
-            <div class="variants-title">Варианты режима</div>
+            <div class="variants-title">Варианты по числу зубьев</div>
             <table class="variants">
               <thead>
                 <tr>
@@ -638,6 +650,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
               </thead>
               <tbody id="variantsBody"></tbody>
             </table>
+            <div class="opt-sub hidden" id="contactHint">* Вне ориентира 3–5 зубьев в контакте. Сверьте число зубьев с рекомендацией для диска.</div>
           </div>
 
           <div id="statusBar" class="status-bar hidden">
@@ -649,6 +662,17 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
             <div class="status-details hidden" id="statusDetails"></div>
           </div>
           <div id="resSource" class="tip-card hidden" aria-live="polite"></div>
+          <details id="steel45Catalogs" class="tip-card hidden">
+            <summary>Сталь 45 · сверка с каталогами</summary>
+            <p>Пределы относятся к указанной серии. Перед расчётом подачи для установленного диска введите число зубьев с маркировки.</p>
+            <ul>
+              <li>Сталь 45, 70–120 м/мин и 0,05–0,07 мм/зуб. <a href="https://svoger.ru/collection/diskovye-pily" target="_blank" rel="noopener noreferrer">SVOGER CERMET</a></li>
+              <li>Сплошная углеродистая сталь до 0,45% C, 70–120 м/мин и 0,05–0,07 мм/зуб. <a href="https://www.kanefusa.net/en/products/000316.html" target="_blank" rel="noopener noreferrer">Kanefusa ST-5</a></li>
+              <li>Углеродистая сталь до 0,45% C, 100–200 м/мин и 0,03–0,06 мм/зуб. <a href="https://www.kanefusa.net/en/products/000322.html" target="_blank" rel="noopener noreferrer">Kanefusa ST-5P</a></li>
+              <li>Пруток C45, 90–110 м/мин и 0,05–0,07 мм/зуб. <a href="https://www.ludex.eu/fotky38918/PILANA%20-%20katalog%202022.pdf#page=55" target="_blank" rel="noopener noreferrer">PILANA Metal Speed C, стр. 53</a></li>
+            </ul>
+            <p>Для диска Ø360 мм и прутка Ø100 мм диаграмма Kanefusa указывает Z=60. Для Ø350 мм в этой диаграмме строки нет. <a href="https://www.kanefusa.net/en/products/downloads/references/item/Cold%20saw%20blade%20Application%20chart.pdf" target="_blank" rel="noopener noreferrer">Диаграмма Kanefusa</a></p>
+          </details>
           <div id="resRationale"></div>
           <div id="matTip" class="tip-card hidden"></div>
           <div class="act-row">
@@ -692,7 +716,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
 </div>
 
 <script>
-/* ═══ Р-сталь калькулятор v10.16 ═══ */
+/* ═══ Р-сталь калькулятор v10.17 ═══ */
 
 const materialList = [
 {name:"А12",group:"Автоматная",key:"LowCarbon"},{name:"А20",group:"Автоматная",key:"LowCarbon"},{name:"А30",group:"Автоматная",key:"LowCarbon"},{name:"А40Г",group:"Автоматная",key:"LowCarbon"},{name:"АС11",group:"Автоматная",key:"LowCarbon"},{name:"АС14",group:"Автоматная",key:"LowCarbon"},{name:"АС35Г2",group:"Автоматная",key:"LowCarbon"},{name:"АС40",group:"Автоматная",key:"LowCarbon"},{name:"АЦ40Х",group:"Автоматная",key:"LowCarbon"},
@@ -992,7 +1016,8 @@ function ceilTo4(x){ return Math.ceil(x/4)*4; }
 
 function formatTime(minutes){
   if (isNaN(minutes) || minutes<=0) return "0:00";
-  const m = Math.floor(minutes), s = Math.round((minutes-m)*60);
+  const seconds = Math.round(minutes * 60);
+  const m = Math.floor(seconds / 60), s = seconds % 60;
   return m + ":" + (s<10?'0':'') + s;
 }
 function baseSpeedFor(sawType, tpi){
@@ -1423,12 +1448,14 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   }
 
   const corr = 1 + (corrPercent || 0) / 100;
-  let vc = vcBase * corr;
-  const fz = fzBase * corr;
-  let rpm = o.cermet ? +(1000 * vc / (Math.PI * diskDia)).toFixed(2) : Math.max(1, Math.round(1000 * vc / (Math.PI * diskDia)));
+  const target = o.cermet ? o.corrTarget : 'both';
+  let vc = vcBase * (target === 'fz' ? 1 : corr);
+  const fz = fzBase * (target === 'vc' ? 1 : corr);
+  const autoRpm = 1000 * vc / (Math.PI * diskDia);
+  let rpm = o.cermet ? autoRpm : Math.max(1, Math.round(autoRpm));
   if (o.rpm > 0){
-    const rpmRec = rpm;
-    rpm = Math.round(o.rpm * 10) / 10;
+    const rpmRec = +rpm.toFixed(2);
+    rpm = o.rpm;
     vc = Math.PI * diskDia * rpm / 1000;
     if (o.cermet){
       alerts.push({type:'info', text:`Обороты заданы вручную: ${rpm} об/мин → Vc ${vc.toFixed(1)} м/мин; табличному значению с коррекцией соответствует ${rpmRec} об/мин. Проверьте возможности диска и станка.`});
@@ -1440,12 +1467,20 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     }
   }
 
+  const shownRpm = o.rpm > 0 ? rpm : +rpm.toFixed(2);
+  const shownVc = +vc.toFixed(2);
   /* Проверка своего диска: для тонкостенной трубы (HSS) допустимо 2–4 зуба в стенке,
      для сплошного проката и толстостенной трубы — 3–5 зубьев в резе. */
   const zCheck = (Z, Zrec, tic, thin) => {
     if (!(o.z > 0)) return null;
     const lo = thin ? 2 : 3, hi = thin ? 4 : 5;
     const t1 = Math.round(tic * 10) / 10;
+    if (!isHSS){
+      if (tic < lo || tic > hi){
+        alerts.push({type:'warning', text:`Диск Z=${Z}: расчётный контакт ${t1.toFixed(1)} зуба выходит за ориентир ${lo}–${hi}. Подача рассчитана для введённого Z. Применимость проверяется по паспорту диска и станка.`});
+      }
+      return null;
+    }
     if (t1 >= lo - 1e-9 && t1 <= hi + 1e-9){
       alerts.push({type:'success', text:`Диск Z=${Z}: в резе ${t1.toFixed(1)} зуба — в допустимом диапазоне ${lo}–${hi}. Расчётный Z=${Zrec}.`});
       return null;
@@ -1475,7 +1510,7 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     if (zBad) return zBad;
 
     const areaMm2 = Math.PI / 4 * (size * size - Math.pow(size - 2 * wall, 2));
-    const prod = +(areaMm2 / Math.max(0.01, timeMin) / 100).toFixed(1);
+    const prod = +(areaMm2 / timeMin / 100).toFixed(1);
     const bKerf = Math.max(1.6, +(0.008 * diskDia).toFixed(1));
     const powerKw = +((sigmaB * bKerf * Math.max(0.5, teethInCut) * fz * vc) / (60000 * 0.75)).toFixed(2);
     const chip_um = +(fz * 1000).toFixed(0);
@@ -1508,9 +1543,11 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   const variants = [3, 4, 5].map(zi => {
     const T = L / zi;
     const Z = o.cermet ? evenCeil(Math.PI * diskDia / T) : roundZ(Math.PI * diskDia / T);
-    const vf = Number((fz * Z * rpm).toPrecision(5));
-    const tSec = 60 * size / vf;
-    return { zi, actualZi: L * Z / (Math.PI * diskDia), T, Z, vf, tSec };
+    const rawFeed = fz * Z * rpm;
+    const vf = Number(rawFeed.toPrecision(5));
+    const tSec = 60 * size / rawFeed;
+    const actualZi = L * Z / (Math.PI * diskDia);
+    return { zi, actualZi, outsideGuide: !isHSS && (actualZi < 3 || actualZi > 5), T, Z, vf, tSec };
   });
 
   const Z3 = variants[0].Z, Z4 = variants[1].Z;
@@ -1518,11 +1555,12 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   const Zrec = isPipe ? floorTo4(avg) : ceilTo4(avg);
   const Zopt = o.z > 0 ? o.z : Zrec;
   const Topt = Math.PI * diskDia / Zopt;
-  const vfOpt = Number((fz * Zopt * rpm).toPrecision(5));
-  const tOpt = 60 * size / vfOpt;
+  const rawFeed = fz * Zopt * rpm;
+  const vfOpt = Number(rawFeed.toPrecision(5));
+  const tOpt = 60 * size / rawFeed;
   const actualPitch = Math.PI * diskDia / Zopt;
   const teethInCut = L / actualPitch;
-  const teethWall = isPipe ? teethInCut : null;
+  const teethWall = null; // L is the entire contact arc at the inner-wall tangent.
 
   const zBad = zCheck(Zopt, Zrec, teethInCut, false);
   if (zBad) return zBad;
@@ -1531,35 +1569,46 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     ? Math.PI / 4 * (size * size - Math.pow(size - 2 * wall, 2))
     : Math.PI / 4 * size * size;
   const timeMin = tOpt / 60;
-  const prod = +(areaMm2 / Math.max(0.01, timeMin) / 100).toFixed(1);
+  const prod = +(areaMm2 / timeMin / 100).toFixed(1);
   const bKerf = isHSS
     ? Math.max(1.6, +(0.008 * diskDia).toFixed(1))
     : Math.max(2.0, +(0.0085 * diskDia).toFixed(1));
-  const powerKw = +((sigmaB * bKerf * Math.max(0.75, teethInCut) * fz * vc) / (60000 * 0.75)).toFixed(2);
+  const powerKw = o.cermet ? null : +((sigmaB * bKerf * Math.max(0.75, teethInCut) * fz * vc) / (60000 * 0.75)).toFixed(2);
   const chip_um = +(fz * 1000).toFixed(0);
 
   if (isPipe && wall >= 7 && !isHSS){
-    alerts.push({type:'info', text:`Толстостенная труба: дуга контакта в стенке L=${L.toFixed(1)} мм, оптимум Z=${Zrec}`});
+    alerts.push({type:'info', text:`Толстостенная труба: дуга контакта L=${L.toFixed(1)} мм, расчётный Z=${Zrec}`});
   } else if (!isPipe){
-    alerts.push({type:'info', text:`Сплошной прокат: дуга контакта L=${L.toFixed(1)} мм, оптимум Z=${Zrec}`});
+    alerts.push({type:'info', text:`Сплошной прокат: дуга контакта L=${L.toFixed(1)} мм, расчётный Z=${Zrec}`});
   }
-  alerts.push({type:'info', text:`Ориентировочная мощность резания ≈ ${powerKw} кВт (ширина пропила ~${bKerf} мм)`});
-  if (corrPercent) alerts.push({type:'secondary', text:`Коррекция ${corrPercent>0?'+':''}${corrPercent}%`});
+  if (powerKw != null) alerts.push({type:'info', text:`Ориентировочная мощность резания ≈ ${powerKw} кВт (ширина пропила ~${bKerf} мм)`});
+  let correctionInfo = '';
+  if (corrPercent){
+    const refRpm = o.rpm > 0 ? o.rpm : 1000 * vcBase / (Math.PI * diskDia);
+    const delta = +(100 * (rawFeed / (fzBase * Zopt * refRpm) - 1)).toFixed(2);
+    const scope = target === 'vc' ? 'Vc' : target === 'fz' ? 'fz' : 'Vc и fz';
+    correctionInfo = o.cermet
+      ? `Коррекция ${scope} ${corrPercent > 0 ? '+' : ''}${corrPercent}%. Изменение Vf при том же Z: ${delta >= 0 ? '+' : ''}${delta}%${o.rpm > 0 ? ' (фиксированные обороты)' : ''}.`
+      : `Коррекция ${corrPercent > 0 ? '+' : ''}${corrPercent}%`;
+    alerts.push({type:'secondary', text:correctionInfo});
+  }
+  const zLabel = o.z > 0 ? 'Заданный диск' : 'Расчётный диск';
 
   return { mode:kind, tech: isHSS?"Дисковая пила HSS":"Дисковая пила TCT",
     series: isHSS ? "HSS DMo5" : (o.cermet ? "CERMET" : "Carbide-Tipped"),
     family: isHSS ? "HSS (быстрорежущий диск)" : (o.cermet ? "CERMET" : "TCT (твердосплавные напайки)"),
+    correctionInfo,
     sourceInfo: o.cermet ? cermetSourceText(o.cermet, o.cermetVariant) : 'Источник: базовые режимы калькулятора по группе материала',
     desc:`Диск Ø${diskDia} мм · ${isPipe?`труба ${size}×${wall} мм`:`пруток ${size} мм`}`,
     toolParamVal: Zopt, toolParamLbl:'зубьев Z',
-    toolParamSub:`зубьев в резе ≈ ${teethInCut.toFixed(1)}`,
-    vc:o.rpm > 0 ? +vc.toFixed(2) : Math.round(vc), vf:vfOpt, rpm, fz:+fz.toFixed(4),
+    toolParamSub:`${zLabel} · в резе ≈ ${teethInCut.toFixed(1)}`,
+    vc:shownVc, vf:vfOpt, rpm:shownRpm, fz:+fz.toFixed(4),
     timeMin, teethInCut, teethWall,
     chip_um, prod, kv:null, powerKw, bKerf,
     coating:params.coat, carbideClass:null,
-    alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${rpm} об/мин · Vc ${Math.round(vc)} м/мин · L ${L.toFixed(1)} мм · P ≈ ${powerKw} кВт${rangeTxt}`,
+    alerts, rationale:`fz ${+fz.toFixed(5)} мм/зуб · n ${shownRpm} об/мин · Vc ${shownVc} м/мин · L ${L.toFixed(1)} мм${powerKw == null ? '' : ` · P ≈ ${powerKw} кВт`}${rangeTxt}`,
     bandLike:true,
-    variants:{ L, list:variants, opt:{ Z:Zopt, T:Topt, vf:vfOpt, tSec:tOpt } } };
+    variants:{ L, list:variants, opt:{ label:zLabel, Z:Zopt, T:Topt, vf:vfOpt, tSec:tOpt } } };
 }
 
 /* ═══════════════════ КОНТРОЛЛЕР ═══════════════════ */
@@ -1655,7 +1704,7 @@ function buildKnowledge(){
     + `<li>Дробные размеры можно вводить и через запятую, и через точку.</li></ul>`;
 }
 
-const APP_VERSION = 'v10.16';
+const APP_VERSION = 'v10.17';
 /* ═══════════════ ОТЧЁТ НА БЛАНКЕ АО «Р-СТАЛЬ» (A4, PNG / PDF) ═══════════════ */
 const RPT = { W: 1654, H: 2339, blue: '#054DA2', ink: '#111827', ink2: '#374151', ink3: '#6B7280', line: '#C9D3E3', head: '#EAF1FB',
   F: 'Arial, "Helvetica Neue", -apple-system, "Segoe UI", Roboto, sans-serif' };
@@ -1732,7 +1781,7 @@ async function renderReport(a){
   const corr = parseInt(q('corrRange').value, 10) || 0;
   const corrs = [];
   if (a.runIn && !isDisk) corrs.push('обкатка новой пилы');
-  if (corr) corrs.push(`ручная корректировка ${corr > 0 ? '+' : ''}${corr} %`);
+  if (corr) corrs.push(d.correctionInfo || `ручная корректировка ${corr > 0 ? '+' : ''}${corr} %`);
   const wp = String(d.desc).replace(/^Диск[^·]*·\s*/, '');
   const inRows = [['Тип пилы', sawName], ['Материал', `${m.name} — ${m.group}`], ['Заготовка', wp.charAt(0).toUpperCase() + wp.slice(1)]];
   if (isDisk){
@@ -1766,7 +1815,7 @@ async function renderReport(a){
   if (d.rpm) rRows.push(['Частота вращения диска n', fmt(d.rpm), 'об/мин']);
   rRows.push(['Минутная подача Vf', fmt(d.vf), 'мм/мин']);
   rRows.push(['Подача на зуб fz', d.fz ? Number(d.fz).toFixed(d.chip_um != null ? 4 : 3) : '—', 'мм/зуб']);
-  rRows.push([d.timePiece ? 'Время реза пакета' : 'Время реза', formatTime(d.timeMin), 'мин : сек']);
+  rRows.push([isDisk ? 'Чистое время при постоянной подаче' : d.timePiece ? 'Время реза пакета' : 'Время реза', formatTime(d.timeMin), 'мин : сек']);
   if (d.timePiece) rRows.push(['Время на одну заготовку', formatTime(d.timePiece), 'мин : сек']);
   if (d.teethInCut != null) rRows.push(['Зубьев в резе', fmt(d.teethInCut, 1), 'шт']);
   if (d.teethWall != null && !isDisk) rRows.push(['Зубьев в стенке', fmt(d.teethWall, 1), 'шт']);
@@ -1778,10 +1827,12 @@ async function renderReport(a){
   if (d.variants && d.variants.list && d.variants.list.length){
     y += 50; y = rptSection(x, M, y, 'Варианты по числу зубьев', CW);
     const vr = [['Зубьев в резе', 'Зубьев на диске', 'Подача, мм/мин', 'Время, с']];
-    d.variants.list.forEach(v => vr.push([v.actualZi.toFixed(1), String(v.Z), String(v.vf), v.tSec.toFixed(0)]));
-    vr.push(['Оптимально', String(d.variants.opt.Z), String(d.variants.opt.vf), d.variants.opt.tSec.toFixed(0)]);
+    d.variants.list.forEach(v => vr.push([v.actualZi.toFixed(1) + (v.outsideGuide ? '*' : ''), String(v.Z), String(v.vf), v.tSec.toFixed(0)]));
+    vr.push([d.variants.opt.label, String(d.variants.opt.Z), String(d.variants.opt.vf), d.variants.opt.tSec.toFixed(0)]);
+    const outsideGuide = d.variants.list.some(v => v.outsideGuide);
     const w4 = Array(4).fill(Math.floor(CW / 4)); w4[3] = CW - w4[0] * 3;
     y = rptTable(x, M, y, w4, vr, {head: true, align: ['left', 'right', 'right', 'right'], hl: ri => ri === vr.length - 1, fs: 25});
+    if (outsideGuide) y = rptTable(x, M, y, [CW], [['* Вне ориентира 3–5 зубьев в контакте. Сверьте с рекомендацией для диска.']], {});
   }
   /* примечания */
   const notes = (d.alerts || []).filter(al => al.type === 'danger' || al.type === 'warning' || al.type === 'info').map(al => String(al.text).replace(/<[^>]+>/g, ''));
@@ -1973,8 +2024,8 @@ function cermetSourceText(candidate, variant){
     `В таблице: Vc ${r.vcRaw} м/мин, fz ${r.fzRaw} мм/зуб`,
     `Выбрано до коррекции: Vc ${v.vc} м/мин, fz ${v.fz} мм/зуб`];
   if (variant === 'alt') info.push('Значения в скобках: ' + ([r.vcNote, r.fzNote].filter((x,i,a) => x && a.indexOf(x)===i).join('; ') || 'условие в таблице не указано'));
-  if (r.hb) info.push('HB: ' + r.hb);
-  if (r.sigma) info.push('σв: ' + r.sigma + ' МПа');
+  if (r.hb) info.push('Таблица, графа G (HB): ' + r.hb);
+  if (r.sigma) info.push('Таблица, графа F (σв): ' + r.sigma + ' МПа');
   if (r.kvCarbide) info.push('Kv тв. сп. (справочно): ' + r.kvCarbide + (r.kvCarbideNote ? ' (' + r.kvCarbideNote + ')' : ''));
   if (r.kvHss) info.push('Kv бр. р. (справочно): ' + r.kvHss + (r.kvHssNote ? ' (' + r.kvHssNote + ')' : ''));
   info.push('Kv автоматически не применяется');
@@ -1985,7 +2036,7 @@ function toast(msg){
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
-const numVal = id => parseFloat(String(q(id).value).replace(/\s/g,'').replace(/,/g,'.'));
+const numVal = id => Number(String(q(id).value).trim().replace(',', '.'));
 const IS_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 /* ═══ Человечек «Р-Сталь»: по нажатию на «Bichamp» выглядывает из-за логотипа ═══ */
 const mascot = {
@@ -2042,7 +2093,7 @@ const app = {
       size:q('sizeInput').value, wall:q('wallInput').value, dia:q('bladeDiaInput').value,
       z:q('zManualInput').value, rpm:q('rpmManualInput').value, corr:q('corrRange').value,
       runIn:this.runIn, bundle:this.bundle, bn:q('bundleCount').value, cpOn:this.customPitchEnabled, cp:this.customPitch, bw:q('bandWidthSelect').value,
-      diskTool:q('diskToolSelect').value, cermetRow:this.cermetRow, cermetVariant:this.cermetVariant };
+      diskTool:q('diskToolSelect').value, corrTarget:q('cermetCorrTarget').value, cermetRow:this.cermetRow, cermetVariant:this.cermetVariant };
   },
   applySnapshot(st){
     if (!st) return;
@@ -2065,7 +2116,8 @@ const app = {
     this.setShape(!!st.isPipe); this.applyModeUI();
     const m = st.mat && materialList.find(x => x.name === st.mat);
     if (m) this.selectMat(m, true);
-    q('diskToolSelect').value = st.diskTool === 'cermet' ? 'cermet' : 'tct';
+    q('diskToolSelect').value = st.diskTool === 'cermet' || st.diskTool === 'tct' ? st.diskTool : '';
+    q('cermetCorrTarget').value = ['fz','vc'].includes(st.corrTarget) ? st.corrTarget : 'both';
     this.cermetRow = String(st.cermetRow || '');
     this.cermetVariant = st.cermetVariant === 'alt' ? 'alt' : 'base';
     this.syncCermetControls();
@@ -2121,17 +2173,18 @@ const app = {
   resultText(){
     const d = this._last; if (!d || d.error) return '';
     const L = [];
-    L.push('Рекомендуемые режимы резания');
+    L.push(d.variants ? 'Расчётные режимы резания' : 'Рекомендуемые режимы резания');
     L.push(`${d.tech}${d.series && d.series !== '—' ? ' · ' + d.series : ''}`);
     if (d.blade) L.push(d.blade);
     L.push(`Материал: ${this.selectedMat.name} (${this.selectedMat.group})`);
     if (d.sourceInfo) L.push(d.sourceInfo);
+    if (d.correctionInfo) L.push(d.correctionInfo);
     L.push(d.desc);
     L.push(`${d.toolParamLbl}: ${d.toolParamVal}${d.toolParamSub ? ' (' + d.toolParamSub + ')' : ''}`);
     if (d.vc != null) L.push(`Скорость Vc: ${d.vc} м/мин${d.rpm ? ' · ' + d.rpm + ' об/мин' : ''}`);
     if (d.vf != null) L.push(`Подача Vf: ${d.vf} мм/мин`);
     if (d.fz) L.push(`Подача на зуб fz: ${Number(d.fz).toFixed(d.chip_um != null ? 4 : 3)} мм`);
-    L.push(`Время реза: ${formatTime(d.timeMin)}${d.timePiece ? ' (≈ ' + formatTime(d.timePiece) + ' на 1 шт)' : ''}`);
+    L.push(`${d.variants ? 'Чистое время резания при постоянной подаче' : 'Время реза'}: ${formatTime(d.timeMin)}${d.timePiece ? ' (≈ ' + formatTime(d.timePiece) + ' на 1 шт)' : ''}`);
     (d.alerts || []).filter(a => a.type === 'danger' || a.type === 'warning').forEach(a => L.push('! ' + String(a.text).replace(/<[^>]+>/g,'')));
     L.push('— Р-сталь калькулятор · rosmark.ru');
     return L.join('\n');
@@ -2276,6 +2329,7 @@ const app = {
 
   syncCermetControls(){
     const active = this.mode === 'circular' && q('diskToolSelect').value === 'cermet';
+    q('cermetCorrCard').classList.toggle('hidden', !active);
     const candidates = active && this.selectedMat ? cermetCandidates(this.selectedMat.name) : [];
     const rowCard = q('cermetRowCard'), rowSelect = q('cermetRowSelect');
     rowCard.classList.toggle('hidden', candidates.length < 2);
@@ -2320,6 +2374,7 @@ const app = {
   },
 
   attachEvents(){
+    q('cermetCorrTarget').addEventListener('change', () => this.queueCalc());
     q('diskToolSelect').addEventListener('change', () => { this.cermetRow = ''; this.cermetVariant = 'base'; this.syncCermetControls(); this.queueCalc(); });
     q('cermetRowSelect').addEventListener('change', e => { this.cermetRow = e.target.value; this.cermetVariant = 'base'; this.syncCermetControls(); this.queueCalc(); });
     q('cermetVariantSelect').addEventListener('change', e => { this.cermetVariant = e.target.value; this.syncCermetControls(); this.queueCalc(); });
@@ -2438,7 +2493,7 @@ const app = {
 
   reset(){
     this.selectedMat=null; this.isPipe=false; this.runIn=false; this.bundle=false;
-    q('diskToolSelect').value='tct'; this.cermetRow=''; this.cermetVariant='base';
+    q('diskToolSelect').value=''; q('cermetCorrTarget').value='both'; this.cermetRow=''; this.cermetVariant='base';
     this.customPitch=''; q('customPitchInput').value='';
     this.customPitchEnabled=false;
     q('bundleCount').value = '3';
@@ -2469,18 +2524,22 @@ const app = {
     /* неверный ввод: старый результат убираем и пишем, что исправить */
     const filled = id => String(q(id).value).trim() !== '';
     let bad = '';
-    if (!(size > 0)) bad = isPipe ? 'Введите наружный диаметр, мм' : 'Введите размер сечения, мм';
+    if (!(Number.isFinite(size) && size > 0)) bad = isPipe ? 'Введите наружный диаметр, мм' : 'Введите размер сечения, мм';
     else if (isPipe && !(wall > 0)) bad = 'Введите толщину стенки, мм';
     const diskDia = numVal('bladeDiaInput');
-    const zM = Math.round(numVal('zManualInput')), rpmM = numVal('rpmManualInput');
+    const zM = numVal('zManualInput'), rpmM = numVal('rpmManualInput');
     if (!bad && isDisk){
       if (!(diskDia >= 100 && diskDia <= 1500)) bad = 'Диаметр диска — от 100 до 1500 мм';
-      else if (filled('zManualInput') && !(zM >= 4 && zM <= 2000)) bad = 'Число зубьев Z — от 4 до 2000 (или оставьте поле пустым)';
-      else if (filled('rpmManualInput') && !(rpmM > 0 && rpmM <= 20000)) bad = 'Обороты — от 1 до 20000 об/мин (или оставьте поле пустым)';
+      else if (filled('zManualInput') && !(Number.isInteger(zM) && zM >= 4 && zM <= 2000)) bad = 'Число зубьев Z — целое от 4 до 2000 (или оставьте поле пустым)';
+      else if (filled('rpmManualInput') && !(rpmM > 0 && rpmM <= 20000)) bad = 'Обороты — больше нуля и до 20000 об/мин (или оставьте поле пустым)';
     }
     if (bad){ this.showEmpty(bad); if (scroll) toast(bad); return; }
     let data;
     if (isDisk){
+      if (this.mode === 'circular' && !q('diskToolSelect').value){
+        this.showEmpty('Выберите материал зуба диска: CERMET по Excel или твёрдый сплав TCT.');
+        return;
+      }
       const isCermet = this.mode === 'circular' && q('diskToolSelect').value === 'cermet';
       const selection = this.syncCermetControls();
       if (isCermet && !selection.candidate){
@@ -2491,7 +2550,7 @@ const app = {
       const corrPercent = parseInt(q('corrRange').value, 10) || 0;
       data = calcDisk(this.mode, engineGroupFor(this.selectedMat), size, isPipe, isPipe ? wall : 0, diskDia, corrPercent,
         { z: filled('zManualInput') ? zM : 0, rpm: filled('rpmManualInput') ? rpmM : 0, matKey: this.selectedMat.key,
-          cermet: isCermet ? selection.candidate : null, cermetVariant: this.cermetVariant });
+          corrTarget: q('cermetCorrTarget').value, cermet: isCermet ? selection.candidate : null, cermetVariant: this.cermetVariant });
     } else {
       data = calcBand({
         mat: this.selectedMat, sawType: this.mode, isPipe, size, wall,
@@ -2521,6 +2580,8 @@ const app = {
   render(d){
     q('emptyState').classList.add('hidden');
     q('results').classList.add('visible');
+    q('resTitle').textContent = d.variants ? 'Расчётные режимы резания' : 'Рекомендуемые режимы резания';
+    q('timeLabel').textContent = d.variants ? 'Чистое время резания' : 'Время реза';
     q('resBladeTech').textContent = d.tech || '';
     q('resBladeSeries').textContent = d.series || '';
     q('resBladeDesc').textContent = d.desc || '';
@@ -2548,18 +2609,20 @@ const app = {
     const vw = q('variantsWrap'), vb = q('variantsBody');
     if (d.variants && d.variants.list && d.variants.list.length){
       vw.classList.remove('hidden');
+      q('contactHint').classList.toggle('hidden', !d.variants.list.some(v => v.outsideGuide));
       const rows = d.variants.list.map(v => `<tr>
-        <td>${v.actualZi.toFixed(1)}</td><td>${v.Z}</td><td>${v.vf}</td><td>${v.tSec.toFixed(0)}</td>
+        <td>${v.actualZi.toFixed(1)}${v.outsideGuide ? '*' : ''}</td><td>${v.Z}</td><td>${v.vf}</td><td>${v.tSec.toFixed(0)}</td>
       </tr>`).join('');
       const optRow = `<tr class="opt">
-        <td>Оптимально</td><td>${d.variants.opt.Z}</td><td>${d.variants.opt.vf}</td><td>${d.variants.opt.tSec.toFixed(0)}</td>
+        <td>${d.variants.opt.label}</td><td>${d.variants.opt.Z}</td><td>${d.variants.opt.vf}</td><td>${d.variants.opt.tSec.toFixed(0)}</td>
       </tr>`;
       vb.innerHTML = rows + optRow;
     } else { vw.classList.add('hidden'); vb.innerHTML=''; }
 
     this._statusExpanded = false;
     this.renderStatus(d.alerts || []);
-    q('resSource').textContent = d.sourceInfo || '';
+    q('resSource').textContent = [d.sourceInfo, d.correctionInfo].filter(Boolean).join(' · ');
+    q('steel45Catalogs').classList.toggle('hidden', !(d.series === 'CERMET' && !this.isPipe && this.selectedMat?.name === '45'));
     q('resSource').classList.toggle('hidden', !d.sourceInfo);
     q('resRationale').textContent = (d.kv != null ? `Kv = ${d.kv.toFixed(2)} · ` : '') + (d.rationale || '');
     const tipEl = q('matTip'), mat = this.selectedMat;
