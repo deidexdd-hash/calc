@@ -447,8 +447,9 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
 
         <div class="opt-card hidden" id="cermetRowCard">
           <label class="opt-title" for="cermetRowSelect">В таблице несколько строк для этой марки</label>
-          <div class="opt-sub">Выберите строку с подходящими характеристиками материала.</div>
+          <div class="opt-sub">Выберите строку: скорость Vc / подача fz.</div>
           <select id="cermetRowSelect" class="pitch-select"></select>
+          <div class="opt-sub" id="cermetRowHint"></div>
         </div>
         <div class="opt-card hidden" id="cermetVariantCard">
           <label class="opt-title" for="cermetVariantSelect">Состояние материала по таблице</label>
@@ -2284,11 +2285,12 @@ const app = {
       rowSelect.replaceChildren(new Option('Выберите строку из Excel…', ''));
       candidates.forEach(c => {
         const r = c.row;
-        const props = [r.hb ? `HB ${r.hb}` : '', r.sigma ? `σв ${r.sigma} МПа` : ''].filter(Boolean).join(', ');
-        rowSelect.add(new Option(`Строка ${r.row}: Vc ${r.vcRaw}, fz ${r.fzRaw}${props ? ' · ' + props : ''}`, String(r.row)));
+        rowSelect.add(new Option(`Стр. ${r.row}: ${String(r.vc[0]).replace('.', ',')} / ${String(r.fz[0]).replace('.', ',')}`, String(r.row)));
       });
       rowSelect.value = this.cermetRow;
       candidate = candidates.find(c => String(c.row.row) === rowSelect.value) || null;
+      const r = candidate && candidate.row;
+      q('cermetRowHint').textContent = r ? [r.hb ? `HB ${r.hb}` : '', r.sigma ? `σв ${r.sigma} МПа` : ''].filter(Boolean).join(' · ') || 'Свойства материала в строке не указаны.' : 'Vc — м/мин, fz — мм/зуб. Характеристики появятся после выбора.';
     }
     const variantCard = q('cermetVariantCard'), variantSelect = q('cermetVariantSelect');
     const hasAlt = !!candidate && (candidate.row.vc.length > 1 || candidate.row.fz.length > 1);
@@ -2296,11 +2298,11 @@ const app = {
     if (hasAlt){
       const base = cermetValues(candidate.row, 'base'), alt = cermetValues(candidate.row, 'alt');
       variantSelect.replaceChildren(
-        new Option(`Основной: ${base.vc} м/мин, ${base.fz} мм/зуб`, 'base'),
-        new Option(`В скобках: ${alt.vc} м/мин, ${alt.fz} мм/зуб`, 'alt'));
+        new Option(`Основной: ${String(base.vc).replace('.', ',')} / ${String(base.fz).replace('.', ',')}`, 'base'),
+        new Option(`В скобках: ${String(alt.vc).replace('.', ',')} / ${String(alt.fz).replace('.', ',')}`, 'alt'));
       variantSelect.value = this.cermetVariant;
       const r = candidate.row;
-      q('cermetVariantHint').textContent = 'Для значений в скобках: ' +
+      q('cermetVariantHint').textContent = 'Vc — м/мин / fz — мм/зуб. Для значений в скобках: ' +
         ([r.vcNote, r.fzNote].filter((x,i,a) => x && a.indexOf(x)===i).join('; ') || 'условие в таблице не указано.');
     }
     return {candidates, candidate};
