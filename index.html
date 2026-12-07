@@ -375,7 +375,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
       </div>
     </div>
     <div class="header-right">
-      <span class="ver-chip">v10.14</span>
+      <span class="ver-chip">v10.15</span>
       <button id="themeBtn" class="hdr-btn" title="Светлая / тёмная тема" aria-label="Тема">☀</button>
       <button id="resetBtn" title="Сброс">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
@@ -670,7 +670,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
 </div>
 
 <script>
-/* ═══ Р-сталь калькулятор v10.14 ═══ */
+/* ═══ Р-сталь калькулятор v10.15 ═══ */
 
 const materialList = [
 {name:"А12",group:"Автоматная",key:"LowCarbon"},{name:"А20",group:"Автоматная",key:"LowCarbon"},{name:"А30",group:"Автоматная",key:"LowCarbon"},{name:"А40Г",group:"Автоматная",key:"LowCarbon"},{name:"АС11",group:"Автоматная",key:"LowCarbon"},{name:"АС14",group:"Автоматная",key:"LowCarbon"},{name:"АС35Г2",group:"Автоматная",key:"LowCarbon"},{name:"АС40",group:"Автоматная",key:"LowCarbon"},{name:"АЦ40Х",group:"Автоматная",key:"LowCarbon"},
@@ -1310,12 +1310,43 @@ function calcBand(ctx){
 }
 
 /* ═════════ ДИСКОВАЯ ═════════ */
+const GROUP_SIGMA = {
+  "LowCarbon": 420,
+  "Carbon": 620,
+  "LowAlloyTool": 780,
+  "BearingTool": 850,
+  "HSS": 950,
+  "ToolAlloy": 920,
+  "HeatResistant": 980,
+  "CorrosionResistant": 650,
+  "HighAlloy": 820,
+  "CastIron": 300,
+  "AlHard": 280,
+  "AlSoft": 180,
+  "MagnesiumZinc": 200,
+  "TitaniumBronze": 900,
+  "Hardened": 1350,
+  "Низкоуглеродистая": 420,
+  "Конструкционная": 520,
+  "Углеродистая": 620,
+  "Легированная": 780,
+  "Инструментальная": 900,
+  "Нержавейка": 680,
+  "Жаропрочная": 980,
+  "Титан": 900,
+  "Алюминий": 240,
+  "Медь/Латунь": 380,
+  "Чугун": 300
+};
+
 function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   const o = opts || {};
   const isHSS = kind === 'hss';
   const params = (isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)[group]
+              || (isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)["LowAlloyTool"]
               || (isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)["Легированная"];
   const vcBase = params.vc, fzBase = params.fz;
+  const sigmaB = (o.matKey && GROUP_SIGMA[o.matKey]) || GROUP_SIGMA[group] || 700;
   const rangeTxt = params.vr ? ` · справочно: Vc ${params.vr[0]}–${params.vr[1]} м/мин, fz ${params.fr[0]}–${params.fr[1]} мм/зуб` : '';
   const alerts = [];
 
@@ -1358,6 +1389,15 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
       alerts:[{type:'danger', text:'TCT не применяется для труб со стенкой < 7 мм. Используйте HSS.'}],
       rationale:'', bandLike:false, variants:null, fz:null };
   }
+  if (isPipe && wall >= size / 2){
+    return { error:true, tech: isHSS?"Дисковая HSS":"Дисковая TCT", series:"—",
+      desc:`Диск Ø${diskDia} · труба ${size}×${wall} мм`, family:'',
+      toolParamVal:'—', toolParamLbl:'Z', toolParamSub:'проверьте размеры',
+      vc:null, vf:null, timeMin:0, teethInCut:null, teethWall:null,
+      chip_um:null, prod:null, kv:null, coating:null, carbideClass:null,
+      alerts:[{type:'danger', text:`Стенка ${wall} мм ≥ радиуса трубы ${(size/2).toFixed(1)} мм.`}],
+      rationale:'', bandLike:false, variants:null, fz:null };
+  }
 
   const corr = 1 + (corrPercent || 0) / 100;
   let vc = vcBase * corr;
@@ -1372,24 +1412,25 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     else if (vc < lo * 0.98) alerts.push({type:'warning', text:`Обороты ${rpm} об/мин дают Vc ${vc.toFixed(0)} м/мин — ниже рабочего диапазона (от ${Math.round(lo)} м/мин). Расчётные обороты: ${rpmRec} об/мин.`});
     else alerts.push({type:'info', text:`Обороты станка заданы вручную: ${rpm} об/мин → Vc ${vc.toFixed(0)} м/мин (расчётные ${rpmRec} об/мин).`});
   }
-  /* Свой диск: допустимо 3–5 зубьев в резе. Для тонкостенной трубы (HSS, шаг по таблице D×S)
-     расчётное значение бывает меньше 3 — тогда коридор расширяется до ±10 % от расчётного. */
-  const zCheck = (Z, Zrec, tic, ticRec, thin) => {
+
+  /* Проверка своего диска: для тонкостенной трубы (HSS) допустимо 2–4 зуба в стенке,
+     для сплошного проката и толстостенной трубы — 3–5 зубьев в резе. */
+  const zCheck = (Z, Zrec, tic, thin) => {
     if (!(o.z > 0)) return null;
-    const lo = thin ? Math.min(3, ticRec * 0.9) : 3, hi = thin ? Math.max(5, ticRec * 1.1) : 5;
+    const lo = thin ? 2 : 3, hi = thin ? 4 : 5;
     const t1 = Math.round(tic * 10) / 10;
     if (t1 >= lo - 1e-9 && t1 <= hi + 1e-9){
-      alerts.push({type:'success', text:`Диск Z=${Z}: в резе ${t1.toFixed(1)} зуба — в допустимом диапазоне ${lo.toFixed(1).replace('.0','')}–${hi.toFixed(1).replace('.0','')}. Расчётный Z=${Zrec}.`});
+      alerts.push({type:'success', text:`Диск Z=${Z}: в резе ${t1.toFixed(1)} зуба — в допустимом диапазоне ${lo}–${hi}. Расчётный Z=${Zrec}.`});
       return null;
     }
-    const zMin = Math.ceil(Z * lo / tic), zMax = Math.floor(Z * hi / tic);
-    const rng = `${lo.toFixed(1).replace('.0','')}–${hi.toFixed(1).replace('.0','')}`;
+    const zMin = Math.max(4, Math.ceil(Z * lo / Math.max(0.01, tic)));
+    const zMax = Math.max(zMin, Math.floor(Z * hi / Math.max(0.01, tic)));
     return { error:true, tech: isHSS ? "Дисковая HSS" : "Дисковая TCT", series:"Диск не подходит",
       desc:`Диск Ø${diskDia} мм, Z=${Z} · ${isPipe ? `труба ${size}×${wall} мм` : `пруток ${size} мм`}`, family:'',
-      toolParamVal: Z, toolParamLbl:'зубьев Z', toolParamSub:`в резе ${t1.toFixed(1)} зуб. · нужно ${rng} · подойдёт Z ${zMin}–${zMax}`,
+      toolParamVal: Z, toolParamLbl:'зубьев Z', toolParamSub:`в резе ${t1.toFixed(1)} зуб. · нужно ${lo}–${hi} · подойдёт Z ${zMin}–${zMax}`,
       vc:null, vf:null, timeMin:0, teethInCut:tic, teethWall:null, chip_um:null, prod:null, kv:null,
       coating:null, carbideClass:null,
-      alerts:[{type:'danger', text:`Данным диском работать нельзя: в резе ${t1.toFixed(1)} зуба при допустимых ${rng}. ${t1 < lo ? 'Зубьев мало — удар, выкрашивание и поломка зубьев.' : 'Зубьев много — стружка не помещается во впадине, перегрев и заклинивание.'} Подходящий диск: Z = ${zMin}–${zMax} (расчётный Z=${Zrec}).`}],
+      alerts:[{type:'danger', text:`Данным диском работать нельзя: в резе ${t1.toFixed(1)} зуба при допустимых ${lo}–${hi}. ${t1 < lo ? 'Зубьев мало — удар, выкрашивание и поломка зубьев.' : 'Зубьев много — стружка не помещается во впадине, перегрев и заклинивание.'} Подходящий диск: Z = ${zMin}–${zMax} (расчётный Z=${Zrec}).`}],
       rationale:'', bandLike:false, variants:null, fz:null };
   };
 
@@ -1403,33 +1444,46 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     const timeMin = size / vf;
     const chord = 2 * Math.sqrt(Math.max(0, wall * (size - wall)));
     const teethInCut = chord / actualPitch;
-    const zBad = zCheck(Z, Zrec, teethInCut, chord / (Math.PI * diskDia / Zrec), true);
+    const zBad = zCheck(Z, Zrec, teethInCut, true);
     if (zBad) return zBad;
-    alerts.push({type:'info', text:`Тонкостенная труба: число зубьев по таблице D×S — Z = ${Z}`});
+
+    const areaMm2 = Math.PI / 4 * (size * size - Math.pow(size - 2 * wall, 2));
+    const prod = +(areaMm2 / Math.max(0.01, timeMin) / 100).toFixed(1);
+    const bKerf = Math.max(1.6, +(0.008 * diskDia).toFixed(1));
+    const powerKw = +((sigmaB * bKerf * Math.max(0.5, teethInCut) * fz * vc) / (60000 * 0.75)).toFixed(2);
+    const chip_um = +(fz * 1000).toFixed(0);
+    const chipDepthLimit = actualPitch * 0.45;
+    if (chord > chipDepthLimit * 1.15){
+      alerts.push({type:'warning', text:`Большая длина реза по хорде (${chord.toFixed(1)} мм при шаге ${actualPitch.toFixed(1)} мм): возможна забивка стружечной канавки. Используйте диск с меньшим Z или снизьте подачу.`});
+    }
+
+    alerts.push({type:'info', text:`Тонкостенная труба: шаг T=${T} мм по таблице D×S → Z = ${Z}`});
+    alerts.push({type:'info', text:`Ориентировочная мощность резания ≈ ${powerKw} кВт (ширина пропила ~${bKerf} мм)`});
     if (corrPercent) alerts.push({type:'secondary', text:`Коррекция ${corrPercent>0?'+':''}${corrPercent}%`});
     return { mode:kind, tech:"Дисковая пила HSS", series:"HSS DMo5",
       family:"HSS (быстрорежущий диск)", desc:`Диск Ø${diskDia} мм · труба ${size}×${wall} мм`,
       toolParamVal: Z, toolParamLbl:'зубьев Z',
       toolParamSub:`зубьев в стенке ≈ ${teethInCut.toFixed(1)}`,
       vc:Math.round(vc), vf, rpm, fz:+fz.toFixed(4), timeMin, teethInCut, teethWall:teethInCut,
-      chip_um:null, prod:null, kv:null, coating:params.coat, carbideClass:null,
-      alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${rpm} об/мин · Vc ${Math.round(vc)} м/мин${rangeTxt}`,
+      chip_um, prod, kv:null, powerKw, bKerf, coating:params.coat, carbideClass:null,
+      alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${rpm} об/мин · Vc ${Math.round(vc)} м/мин · P ≈ ${powerKw} кВт${rangeTxt}`,
       bandLike:true, variants:null };
   }
 
-  const R = diskDia/2;
+  const R = diskDia / 2;
   let L;
   if (isPipe){
-    const r = size/2;
-    const b = R - r + wall;
-    const arg = (R*R + b*b - r*r) / (2*R*b);
-    const phi = 2 * Math.acos(Math.max(-1, Math.min(1, arg)));
+    const r = size / 2;
+    const ri = r - wall;
+    const b = R - ri;
+    const cosPhi2 = (R * R + b * b - r * r) / (2 * R * b);
+    const phi = 2 * Math.acos(Math.max(-1, Math.min(1, cosPhi2)));
     L = phi * R;
   } else {
     L = R * 2 * Math.asin(Math.min(1, size / diskDia));
   }
 
-  const variants = [3,4,5].map(zi => {
+  const variants = [3, 4, 5].map(zi => {
     const T = L / zi;
     const Z = roundZ(Math.PI * diskDia / T);
     const vf = Math.max(5, Math.round(fz * Z * rpm));
@@ -1445,17 +1499,34 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   const vfOpt = Math.max(5, Math.round(fz * Zopt * rpm));
   const tOpt = 60 * size / vfOpt;
   const actualPitch = Math.PI * diskDia / Zopt;
-  let teethInCut, teethWall = null;
-  if (isPipe){ teethWall = L / actualPitch; teethInCut = teethWall; }
-  else { teethInCut = L / actualPitch; }
-  const zBad = zCheck(Zopt, Zrec, teethInCut, L / (Math.PI * diskDia / Zrec), false);
+  const teethInCut = L / actualPitch;
+  const teethWall = isPipe ? teethInCut : null;
+
+  const zBad = zCheck(Zopt, Zrec, teethInCut, false);
   if (zBad) return zBad;
 
-  if (isPipe && wall >= 7 && !isHSS){
-    alerts.push({type:'info', text:`Толстостенная труба: L=${L.toFixed(1)} мм, 3 варианта + оптимум Z=${Zrec}`});
-  } else if (!isPipe){
-    alerts.push({type:'info', text:`Сплошной прокат: L=${L.toFixed(1)} мм, оптимум Z=${Zrec}`});
+  const areaMm2 = isPipe
+    ? Math.PI / 4 * (size * size - Math.pow(size - 2 * wall, 2))
+    : Math.PI / 4 * size * size;
+  const timeMin = tOpt / 60;
+  const prod = +(areaMm2 / Math.max(0.01, timeMin) / 100).toFixed(1);
+  const bKerf = isHSS
+    ? Math.max(1.6, +(0.008 * diskDia).toFixed(1))
+    : Math.max(2.0, +(0.0085 * diskDia).toFixed(1));
+  const powerKw = +((sigmaB * bKerf * Math.max(0.75, teethInCut) * fz * vc) / (60000 * 0.75)).toFixed(2);
+  const chip_um = +(fz * 1000).toFixed(0);
+
+  const maxCutDepthForPitch = actualPitch * 0.45;
+  if (L > maxCutDepthForPitch * 1.15){
+    alerts.push({type:'warning', text:`Большая длина дуги контакта (L=${L.toFixed(1)} мм при шаге ${actualPitch.toFixed(1)} мм): впадина зуба может не вместить стружку. Рекомендуется диск с меньшим Z или снижение подачи.`});
   }
+
+  if (isPipe && wall >= 7 && !isHSS){
+    alerts.push({type:'info', text:`Толстостенная труба: дуга контакта в стенке L=${L.toFixed(1)} мм, оптимум Z=${Zrec}`});
+  } else if (!isPipe){
+    alerts.push({type:'info', text:`Сплошной прокат: дуга контакта L=${L.toFixed(1)} мм, оптимум Z=${Zrec}`});
+  }
+  alerts.push({type:'info', text:`Ориентировочная мощность резания ≈ ${powerKw} кВт (ширина пропила ~${bKerf} мм)`});
   if (corrPercent) alerts.push({type:'secondary', text:`Коррекция ${corrPercent>0?'+':''}${corrPercent}%`});
 
   return { mode:kind, tech: isHSS?"Дисковая пила HSS":"Дисковая пила TCT",
@@ -1465,10 +1536,10 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     toolParamVal: Zopt, toolParamLbl:'зубьев Z',
     toolParamSub:`зубьев в резе ≈ ${teethInCut.toFixed(1)}`,
     vc:Math.round(vc), vf:vfOpt, rpm, fz:+fz.toFixed(4),
-    timeMin:tOpt/60, teethInCut, teethWall,
-    chip_um:null, prod:null, kv:null,
+    timeMin, teethInCut, teethWall,
+    chip_um, prod, kv:null, powerKw, bKerf,
     coating:params.coat, carbideClass:null,
-    alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${rpm} об/мин · Vc ${Math.round(vc)} м/мин · L ${L.toFixed(1)} мм${rangeTxt}`,
+    alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${rpm} об/мин · Vc ${Math.round(vc)} м/мин · L ${L.toFixed(1)} мм · P ≈ ${powerKw} кВт${rangeTxt}`,
     bandLike:true,
     variants:{ L, list:variants, opt:{ Z:Zopt, T:Topt, vf:vfOpt, tSec:tOpt } } };
 }
@@ -1565,7 +1636,7 @@ function buildKnowledge(){
     + `<li>Дробные размеры можно вводить и через запятую, и через точку.</li></ul>`;
 }
 
-const APP_VERSION = 'v10.14';
+const APP_VERSION = 'v10.15';
 /* ═══════════════ ОТЧЁТ НА БЛАНКЕ АО «Р-СТАЛЬ» (A4, PNG / PDF) ═══════════════ */
 const RPT = { W: 1654, H: 2339, blue: '#054DA2', ink: '#111827', ink2: '#374151', ink3: '#6B7280', line: '#C9D3E3', head: '#EAF1FB',
   F: 'Arial, "Helvetica Neue", -apple-system, "Segoe UI", Roboto, sans-serif' };
@@ -2240,7 +2311,7 @@ const app = {
     if (isDisk){
       const corrPercent = parseInt(q('corrRange').value, 10) || 0;
       data = calcDisk(this.mode, engineGroupFor(this.selectedMat), size, isPipe, isPipe ? wall : 0, diskDia, corrPercent,
-        { z: filled('zManualInput') ? zM : 0, rpm: filled('rpmManualInput') ? rpmM : 0 });
+        { z: filled('zManualInput') ? zM : 0, rpm: filled('rpmManualInput') ? rpmM : 0, matKey: this.selectedMat ? this.selectedMat.key : null });
     } else {
       data = calcBand({
         mat: this.selectedMat, sawType: this.mode, isPipe, size, wall,
