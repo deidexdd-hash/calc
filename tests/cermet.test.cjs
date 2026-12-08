@@ -42,12 +42,11 @@ function loadCalculator(){
   const api=vm.runInContext('({app, materialList, CERMET_ROWS, cermetCandidates, cermetValues, calcDisk, addCermetMaterials, formatTime})',ctx);
   api.addCermetMaterials();
   const app=api.app;
-  app.mode='circular'; app.isPipe=false;
+  app.mode='cermet'; app.isPipe=false;
   app.render = d => { app.lastRendered=d; };
   app.showEmpty = msg => { app._last=null; app.emptyMessage=msg; };
   get('sizeInput').value='100'; get('wallInput').value='10'; get('bladeDiaInput').value='350';
   get('zManualInput').value=''; get('rpmManualInput').value=''; get('corrRange').value='0';
-  get('diskToolSelect').value='cermet';
   get('cermetCorrTarget').value='both';
   function select(name){
     const mat=api.materialList.find(m => m.name === name);
@@ -87,7 +86,7 @@ test('exact grades take precedence over aliases; an alias and a missing grade ar
   assert.equal(c.select('40Х').vc,80); assert.match(c.app._last.sourceInfo,/строка 53; марка/);
   assert.equal(c.select('55').vc,100); assert.match(c.app._last.sourceInfo,/строка 22; аналог/);
   assert.equal(c.select('AISI 304'),null); assert.match(c.app.emptyMessage,/нет данных/);
-  c.get('diskToolSelect').value='tct'; c.app.calculate();
+  c.app.mode='circular'; c.app.calculate();
   assert.ok(c.app._last); assert.match(c.app._last.sourceInfo,/базовые режимы/);
 });
 
@@ -151,8 +150,8 @@ test('the 2024 workbook solid blank example matches the cached values in D13:F17
 
 test('each calculated disc can be entered manually and carries a contact advisory if outside the guide', () => {
   const c=loadCalculator();
-  for(const tool of ['cermet','tct']){
-    c.get('diskToolSelect').value=tool;
+  for(const mode of ['cermet','circular']){
+    c.app.mode=mode;
     c.get('zManualInput').value='';
     const auto=c.select('45');
     assert.equal(auto.variants.opt.label,'Расчётный диск');
@@ -194,14 +193,39 @@ test('individual corrections affect only the selected quantity, including with f
   assert.match(c.app.resultText(),/фиксированные обороты/);
 });
 
-test('source selection, input validity, time carry and unsupported wall thickness', () => {
+test('input validity, time carry and unsupported wall thickness', () => {
   const c=loadCalculator();
-  c.get('diskToolSelect').value=''; assert.equal(c.select('45'),null); assert.match(c.app.emptyMessage,/материал зуба/);
-  c.get('diskToolSelect').value='cermet';
   for(const bad of ['40,4','40x']){
     c.get('zManualInput').value=bad; assert.equal(c.select('45'),null); assert.match(c.app.emptyMessage,/целое/);
   }
   assert.equal(c.formatTime(59.6/60),'1:00');
   const mode=c.cermetCandidates('45')[0];
   assert.equal(c.calcDisk('circular','Углеродистая',71,true,3,315,0,{cermet:mode}).error,true);
+});
+
+test('TCT calculates directly and uses the carbon steel baseline', () => {
+  const c = loadCalculator();
+  c.app.mode = 'circular';
+  const d = c.select('45');
+  assert.equal(d.series, 'Carbide-Tipped');
+  assert.equal(d.vc, 110);
+  assert.equal(d.fz, 0.060);
+  assert.equal(d.vf, 240);
+  assert.ok(c.get('cermetCorrCard').classList.contains('hidden'));
+});
+
+test('HSS uses maximum speed for steel 45 and applies the correction slider', () => {
+  const c = loadCalculator();
+  c.app.mode = 'hss';
+  c.app.isPipe = true;
+  const d = c.select('45');
+  assert.equal(d.toolParamVal, 56);
+  assert.equal(d.vc, 65);
+  assert.equal(d.fz, 0.05);
+  assert.equal(d.vf, 165.2);
+  c.get('corrRange').value = '10';
+  c.app.calculate();
+  assert.equal(c.app._last.vc, 71.5);
+  assert.equal(c.app._last.fz, 0.055);
+  assert.equal(c.app._last.vf, 200.2);
 });

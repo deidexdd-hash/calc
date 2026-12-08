@@ -166,7 +166,7 @@ table.ref th{text-align:left;color:var(--text3);font-weight:700;text-transform:u
 table.ref td{padding:6px 8px;border-bottom:1px solid var(--border);color:var(--text2)}
 table.ref td:last-child{font-family:var(--mono);color:var(--accent);font-weight:600}
 table.ref tr:last-child td{border-bottom:none}
-.tab-bar{flex-shrink:0;position:fixed;bottom:0;left:0;right:0;height:calc(var(--tab-h) + var(--safe-bot));padding-bottom:var(--safe-bot);background:rgba(22,27,34,.92);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab-bar{flex-shrink:0;position:fixed;bottom:0;left:0;right:0;height:calc(var(--tab-h) + var(--safe-bot));padding-bottom:var(--safe-bot);background:rgba(22,27,34,.92);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .tab{border:none;background:transparent;color:var(--text3);font-family:inherit;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;touch-action:manipulation;user-select:none;transition:color .15s}
 .tab.active{color:var(--accent)}
 .tab:active{opacity:.7}
@@ -206,7 +206,7 @@ table.ref tr:last-child td{border-bottom:none}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
 @media(min-width:900px){
 .app-header{order:1;padding-left:28px;padding-right:24px}
-.tab-bar{order:2;position:static;height:auto;padding:0;background:var(--bg2);border-top:none;border-bottom:1px solid var(--border);backdrop-filter:none;-webkit-backdrop-filter:none;grid-template-columns:repeat(4,auto);justify-content:center;gap:6px;padding:8px 0}
+.tab-bar{order:2;position:static;height:auto;padding:0;background:var(--bg2);border-top:none;border-bottom:1px solid var(--border);backdrop-filter:none;-webkit-backdrop-filter:none;grid-template-columns:repeat(5,auto);justify-content:center;gap:6px;padding:8px 0}
 .tab{flex-direction:row;gap:8px;padding:9px 20px;border-radius:10px;font-size:12px}
 .tab.active{background:var(--accent-dim)}
 .tab-label{font-size:12px}
@@ -378,7 +378,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
       </div>
     </div>
     <div class="header-right">
-      <span class="ver-chip">v10.17</span>
+      <span class="ver-chip">v10.19</span>
       <button id="themeBtn" class="hdr-btn" title="Светлая / тёмная тема" aria-label="Тема">☀</button>
       <button id="resetBtn" title="Сброс">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
@@ -398,6 +398,10 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
     <button class="tab" data-mode="circular">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
       <span class="tab-label">TCT диск</span>
+    </button>
+    <button class="tab" data-mode="cermet">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m12 7 5 5-5 5-5-5z"/></svg>
+      <span class="tab-label">CERMET</span>
     </button>
     <button class="tab" data-mode="hss">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M8.46 8.46l1.42 1.42M14.12 14.12l1.42 1.42M8.46 15.54l1.42-1.42M14.12 9.88l1.42-1.42"/></svg>
@@ -427,16 +431,6 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
               <div class="ib-hint">если у станка фикс. скорость</div>
             </div>
           </div>
-        </div>
-
-        <div class="opt-card hidden" id="diskToolCard">
-          <label class="opt-title" for="diskToolSelect">Материал режущей части диска</label>
-          <select id="diskToolSelect" class="pitch-select">
-            <option value="">Выберите материал зуба…</option>
-            <option value="tct">Твёрдый сплав TCT — база калькулятора</option>
-            <option value="cermet">CERMET — таблица Excel</option>
-          </select>
-          <div class="opt-sub" id="diskToolHint">CERMET использует режимы по марке из Excel. Для твёрдого сплава TCT доступна оценка по группе стали.</div>
         </div>
 
         <div class="section-label">Материал <span class="hint" id="matCountHint">· AISI / EN / DIN</span></div>
@@ -585,7 +579,6 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
             <div id="resTpiSub" style="font-size:12px;color:var(--text3);margin-bottom:2px"></div>
             <div class="series-family" id="resFamily"></div>
             <div class="coating-row">
-              <span id="resCoating" class="badge-pill hidden"></span>
               <span id="resCarbideClass" class="badge-pill hidden"></span>
             </div>
           </div>
@@ -716,7 +709,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
 </div>
 
 <script>
-/* ═══ Р-сталь калькулятор v10.17 ═══ */
+/* ═══ Р-сталь калькулятор v10.19 ═══ */
 
 const materialList = [
 {name:"А12",group:"Автоматная",key:"LowCarbon"},{name:"А20",group:"Автоматная",key:"LowCarbon"},{name:"А30",group:"Автоматная",key:"LowCarbon"},{name:"А40Г",group:"Автоматная",key:"LowCarbon"},{name:"АС11",group:"Автоматная",key:"LowCarbon"},{name:"АС14",group:"Автоматная",key:"LowCarbon"},{name:"АС35Г2",group:"Автоматная",key:"LowCarbon"},{name:"АС40",group:"Автоматная",key:"LowCarbon"},{name:"АЦ40Х",group:"Автоматная",key:"LowCarbon"},
@@ -826,11 +819,45 @@ const CARBIDE_MIN_TPI = 3.5;
 const CARBIDE_MIN_PITCH = '3/4';
 
 const CIRCULAR_PARAMS = {
-"Низкоуглеродистая":{vc:90,fz:0.060,vr:[70,140],fr:[0.04,0.10],coat:"TiAlN"},"Конструкционная":{vc:90,fz:0.060,vr:[70,140],fr:[0.04,0.10],coat:"TiAlN"},"Углеродистая":{vc:80,fz:0.055,vr:[60,140],fr:[0.04,0.10],coat:"TiAlN"},"Легированная":{vc:70,fz:0.050,vr:[60,150],fr:[0.04,0.10],coat:"TiAlN"},"Инструментальная":{vc:60,fz:0.040,coat:"TiAlN"},"Нержавейка":{vc:50,fz:0.040,vr:[50,120],fr:[0.03,0.10],coat:"TiCN"},"Жаропрочная":{vc:35,fz:0.030,coat:"TiAlN"},"Титан":{vc:50,fz:0.040,vr:[50,120],fr:[0.03,0.10],coat:"TiAlN"},"Алюминий":{vc:700,fz:0.100,coat:"Bright"},"Медь/Латунь":{vc:350,fz:0.090,coat:"Bright"},"Чугун":{vc:100,fz:0.060,coat:"TiAlN"}
+  "Низкоуглеродистая": {vc:110, fz:0.06, vr:[110,140], fr:[0.05,0.07]},
+  "Конструкционная": {vc:110, fz:0.06, vr:[110,140], fr:[0.05,0.07]},
+  "Углеродистая": {vc:110, fz:0.06, vr:[90,120], fr:[0.05,0.07]},
+  "Автоматная": {vc:140, fz:0.08, vr:[120,160], fr:[0.07,0.09]},
+  "Низколегированная": {vc:100, fz:0.06, vr:[85,115], fr:[0.05,0.07]},
+  "Легированная": {vc:95, fz:0.05, vr:[80,110], fr:[0.04,0.06]},
+  "Подшипниковая / пружинная": {vc:77.5, fz:0.045, vr:[65,90], fr:[0.035,0.055]},
+  "Инструментальная": {vc:62.5, fz:0.04, vr:[50,75], fr:[0.03,0.05]},
+  "Азотируемая": {vc:55, fz:0.0375, vr:[45,65], fr:[0.03,0.045]},
+  "Мартенситная / ферритная": {vc:70, fz:0.045, vr:[55,85], fr:[0.04,0.05]},
+  "Нержавейка": {vc:45, fz:0.04, vr:[35,55], fr:[0.03,0.05]},
+  "Жаропрочная": {vc:22.5, fz:0.03, vr:[15,30], fr:[0.02,0.04]},
+  "Титан": {vc:50, fz:0.04, vr:[50,120], fr:[0.03,0.10]},
+  "Алюминий": {vc:700, fz:0.1},
+  "Медь/Латунь": {vc:350, fz:0.09},
+  "Чугун": {vc:100, fz:0.06},
 };
 const HSS_PARAMS = {
-"Низкоуглеродистая":{vc:45,fz:0.040,vr:[35,80],fr:[0.04,0.08],coat:"без покрытия"},"Конструкционная":{vc:45,fz:0.040,vr:[35,80],fr:[0.04,0.08],coat:"без покрытия"},"Углеродистая":{vc:30,fz:0.035,vr:[22,50],fr:[0.03,0.07],coat:"без покрытия"},"Легированная":{vc:25,fz:0.030,vr:[20,50],fr:[0.03,0.07],coat:"без покрытия"},"Инструментальная":{vc:20,fz:0.025,vr:[17,30],fr:[0.02,0.06],coat:"без покрытия"},"Нержавейка":{vc:20,fz:0.025,vr:[17,30],fr:[0.02,0.06],coat:"без покрытия"},"Жаропрочная":{vc:15,fz:0.020,vr:[15,25],fr:[0.02,0.05],coat:"без покрытия"},"Титан":{vc:20,fz:0.025,vr:[15,25],fr:[0.02,0.05],coat:"без покрытия"},"Алюминий":{vc:500,fz:0.060,vr:[500,700],fr:[0.06,0.08],coat:"без покрытия"},"Медь/Латунь":{vc:300,fz:0.050,vr:[300,500],fr:[0.04,0.07],coat:"без покрытия"},"Чугун":{vc:30,fz:0.030,vr:[25,35],fr:[0.03,0.05],coat:"без покрытия"}
+  "Низкоуглеродистая": {vc:85, fz:0.06, vr:[55,85], fr:[0.04,0.08]},
+  "Конструкционная": {vc:85, fz:0.06, vr:[55,85], fr:[0.04,0.08]},
+  "Углеродистая": {vc:65, fz:0.05, vr:[40,65], fr:[0.035,0.065]},
+  "Автоматная": {vc:95, fz:0.07, vr:[65,95], fr:[0.05,0.09]},
+  "Низколегированная": {vc:60, fz:0.0475, vr:[38,60], fr:[0.035,0.06]},
+  "Легированная": {vc:50, fz:0.0425, vr:[30,50], fr:[0.03,0.055]},
+  "Подшипниковая / пружинная": {vc:38, fz:0.035, vr:[22,38], fr:[0.025,0.045]},
+  "Инструментальная": {vc:32, fz:0.03, vr:[18,32], fr:[0.02,0.04]},
+  "Азотируемая": {vc:50, fz:0.0425, vr:[30,50], fr:[0.03,0.055]},
+  "Мартенситная / ферритная": {vc:40, fz:0.035, vr:[25,40], fr:[0.025,0.045]},
+  "Нержавейка": {vc:28, fz:0.03, vr:[15,28], fr:[0.02,0.04]},
+  "Жаропрочная": {vc:16, fz:0.0225, vr:[8,16], fr:[0.015,0.03]},
+  "Титан": {vc:20, fz:0.035, vr:[15, 25], fr:[0.02, 0.05]},
+  "Алюминий": {vc:600, fz:0.07, vr:[500, 700], fr:[0.06, 0.08]},
+  "Медь/Латунь": {vc:185, fz:0.06, vr:[120, 250], fr:[0.04, 0.08]},
+  "Чугун": {vc:30, fz:0.04, vr:[25, 35], fr:[0.03, 0.05]},
 };
+
+function isDiskMode(mode){
+  return mode === 'circular' || mode === 'cermet' || mode === 'hss';
+}
 
 const DISK_MAX_DEPTH = {125:40,140:45,165:55,185:65,200:75,230:85,250:90,300:100,315:110,350:100,400:130,450:160,500:200,550:220,600:240,700:280,800:320,900:365,1000:400,1200:450,1500:560};
 
@@ -859,6 +886,15 @@ function engineGroupFor(mat){
     case 'Hardened': return 'Инструментальная';
     default: return 'Легированная';
   }
+}
+function diskGroupFor(mat){
+  const group = mat.group || '';
+  if (/Автоматн/i.test(group)) return 'Автоматная';
+  if (/38Х2МЮА|34CrAlNi7/i.test(mat.name)) return 'Азотируемая';
+  if (/подшипник|рессор|пружин/i.test(group)) return 'Подшипниковая / пружинная';
+  if (/мартенсит|феррит/i.test(group) || /^(AISI (4[01234]0)|X20Cr13)$/.test(mat.name)) return 'Мартенситная / ферритная';
+  if (/низколегирован/i.test(group) || /^(18ХГТ|20Х|16MnCr5|20CrMo5)$/.test(mat.name)) return 'Низколегированная';
+  return engineGroupFor(mat);
 }
 const HARD_GROUPS = new Set(["Нержавейка","Жаропрочная","Титан","Инструментальная"]);
 
@@ -1393,6 +1429,9 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     ? {...cermetValues(o.cermet.row, o.cermetVariant), coat:null}
     : ((isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)[group]
        || (isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)["Легированная"]);
+  const sourceInfo = o.cermet ? cermetSourceText(o.cermet, o.cermetVariant) :
+    isHSS ? 'Источник: стартовые режимы HSS по группе материала' :
+      'Источник: базовые режимы калькулятора по группе материала';
   const vcBase = params.vc, fzBase = params.fz;
   const sigmaB = (o.matKey && GROUP_SIGMA[o.matKey]) || GROUP_SIGMA[group] || 700;
   const rangeTxt = params.vr ? ` · справочно: Vc ${params.vr[0]}–${params.vr[1]} м/мин, fz ${params.fr[0]}–${params.fr[1]} мм/зуб` : '';
@@ -1522,9 +1561,9 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
       toolParamVal: Z, toolParamLbl:'зубьев Z',
       toolParamSub:`зубьев в стенке ≈ ${teethInCut.toFixed(1)}`,
       vc:Math.round(vc), vf, rpm, fz:+fz.toFixed(4), timeMin, teethInCut, teethWall:teethInCut,
-      chip_um, prod, kv:null, powerKw, bKerf, coating:params.coat, carbideClass:null,
+      chip_um, prod, kv:null, powerKw, bKerf, carbideClass:null,
       alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${rpm} об/мин · Vc ${Math.round(vc)} м/мин · P ≈ ${powerKw} кВт${rangeTxt}`,
-      bandLike:true, variants:null };
+      sourceInfo, bandLike:true, variants:null };
   }
 
   const R = diskDia / 2;
@@ -1598,14 +1637,14 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     series: isHSS ? "HSS DMo5" : (o.cermet ? "CERMET" : "Carbide-Tipped"),
     family: isHSS ? "HSS (быстрорежущий диск)" : (o.cermet ? "CERMET" : "TCT (твердосплавные напайки)"),
     correctionInfo,
-    sourceInfo: o.cermet ? cermetSourceText(o.cermet, o.cermetVariant) : 'Источник: базовые режимы калькулятора по группе материала',
+    sourceInfo,
     desc:`Диск Ø${diskDia} мм · ${isPipe?`труба ${size}×${wall} мм`:`пруток ${size} мм`}`,
     toolParamVal: Zopt, toolParamLbl:'зубьев Z',
     toolParamSub:`${zLabel} · в резе ≈ ${teethInCut.toFixed(1)}`,
     vc:shownVc, vf:vfOpt, rpm:shownRpm, fz:+fz.toFixed(4),
     timeMin, teethInCut, teethWall,
     chip_um, prod, kv:null, powerKw, bKerf,
-    coating:params.coat, carbideClass:null,
+    carbideClass:null,
     alerts, rationale:`fz ${+fz.toFixed(5)} мм/зуб · n ${shownRpm} об/мин · Vc ${shownVc} м/мин · L ${L.toFixed(1)} мм${powerKw == null ? '' : ` · P ≈ ${powerKw} кВт`}${rangeTxt}`,
     bandLike:true,
     variants:{ L, list:variants, opt:{ label:zLabel, Z:Zopt, T:Topt, vf:vfOpt, tSec:tOpt } } };
@@ -1640,7 +1679,7 @@ const KB_BAND = [
 const KB_DISK = [
 ["Выкрашиваются зубья (TCT)","Вибрация, слабый зажим заготовки, меньше 2 зубьев в резе, резкое врезание, прерывистый рез, биение фланцев.","Проверить зажим и фланцы, взять диск с большим Z, снижать подачу на входе и выходе из реза."],
 ["Диск быстро тупится","Завышена скорость резания, нет смазки, окалина, слишком малая подача на зуб (трение вместо резания).","Снизить обороты, проверить смазку, поднять подачу до рекомендованной."],
-["Нарост на зубьях","Нержавеющая сталь, алюминий, медь; мало смазки, низкая скорость, диск без покрытия.","Усилить смазку, применить диск с покрытием, скорректировать скорость."],
+["Нарост на зубьях","Нержавеющая сталь, алюминий, медь; мало смазки, низкая скорость.","Усилить смазку, скорректировать скорость."],
 ["Рез уходит, диск «ведёт»","Диск затупился с одной стороны, биение или грязь на фланцах, перегрев корпуса, слишком много зубьев в резе.","Перезаточить или заменить диск, очистить фланцы, проверить биение, взять диск с меньшим Z."],
 ["Трещины от впадин зубьев (HSS)","Забивание впадин стружкой при мелком шаге, завышенная подача, затупленный диск, перегрев.","Диск с меньшим Z, снизить подачу, вовремя перетачивать, проверить СОЖ."],
 ["Диск клинит в резе","Заготовка зажимает диск (внутренние напряжения, плохой зажим), затупление, увод реза.","Зажимать заготовку с обеих сторон от реза, заменить диск."],
@@ -1651,14 +1690,14 @@ function kbProblems(list){
   return list.map(r => `<div class="kb-prob"><div class="p">${r[0]}</div><div class="c"><span class="lbl">Причины</span>${r[1]}</div><div class="f"><span class="lbl">Что делать</span>${r[2]}</div></div>`).join('');
 }
 function buildKnowledge(){
-  const order = ["Низкоуглеродистая","Углеродистая","Легированная","Инструментальная","Нержавейка","Жаропрочная","Титан","Алюминий","Медь/Латунь","Чугун"];
+  const order = Object.keys(CIRCULAR_PARAMS);
   const cell = (p) => p ? `<td class="num">${p.vc}${p.vr ? `<br><span style="color:var(--text3);font-size:10.5px">${p.vr[0]}–${p.vr[1]}</span>` : ''}</td><td class="num">${p.fz.toFixed(3)}${p.fr ? `<br><span style="color:var(--text3);font-size:10.5px">${p.fr[0]}–${p.fr[1]}</span>` : ''}</td>` : '<td></td><td></td>';
   q('kbDisk').innerHTML =
     `<table class="ref tight"><thead><tr><th>Группа</th><th class="num">TCT Vc</th><th class="num">TCT fz</th><th class="num">HSS Vc</th><th class="num">HSS fz</th></tr></thead><tbody>`
     + order.map(g => `<tr><td>${g}</td>${cell(CIRCULAR_PARAMS[g])}${cell(HSS_PARAMS[g])}</tr>`).join('')
     + `</tbody></table>`
-    + `<p class="src">CERMET: выберите материал режущей части «CERMET — таблица Excel». Для найденных марок используются значения листа «режимы резания»; другие значения этой таблицы для ленточных и HSS пил не назначаются. Kv показан справочно и не умножается на режим.</p>`
-    + `<p class="src">Vc — м/мин, fz — мм/зуб. Крупно — стартовое значение калькулятора, мелко — диапазон из открытых каталогов. Где диапазона нет, значение оценочное.</p>`
+    + `<p class="src">Откройте вкладку CERMET для режимов из Excel. Для найденных марок используются значения листа «режимы резания»; другие значения этой таблицы для ленточных и HSS пил не назначаются. Kv показан справочно и не умножается на режим.</p>`
+    + `<p class="src">Vc — м/мин, fz — мм/зуб. Крупно — стартовое значение калькулятора, мелко — справочный диапазон. Для сталей HSS начальная скорость соответствует верхней границе выбранной группы. Где диапазона нет, значение оценочное.</p>`
     + `<p class="src">Источники: Kinkelder (серия TCT CX, KINS' RED Stainless), Cutek Tools, The Blade Mfg (HSS DMo5 / Co5), Hoffmann Group, Cold Saw Blade Store.</p>`
     + `<p><b>Выбор Z.</b> Сплошной прокат — 3–4 зуба в резе, толстостенная труба — 3–5, тонкостенная труба — шаг по таблице D×S. Если вводите свой диск, в резе должно быть 3–5 зубьев — иначе калькулятор не выдаст режимы. HSS — только трубы и профиль; TCT — сплошной прокат и трубы со стенкой от 7 мм.</p>`;
   q('kbFormulas').innerHTML =
@@ -1704,7 +1743,7 @@ function buildKnowledge(){
     + `<li>Дробные размеры можно вводить и через запятую, и через точку.</li></ul>`;
 }
 
-const APP_VERSION = 'v10.17';
+const APP_VERSION = 'v10.19';
 /* ═══════════════ ОТЧЁТ НА БЛАНКЕ АО «Р-СТАЛЬ» (A4, PNG / PDF) ═══════════════ */
 const RPT = { W: 1654, H: 2339, blue: '#054DA2', ink: '#111827', ink2: '#374151', ink3: '#6B7280', line: '#C9D3E3', head: '#EAF1FB',
   F: 'Arial, "Helvetica Neue", -apple-system, "Segoe UI", Roboto, sans-serif' };
@@ -1775,8 +1814,8 @@ async function renderReport(a){
   y += 46; x.font = `400 27px ${F}`; x.fillStyle = RPT.ink3; x.fillText(`Расчёт № ${num} от ${dateStr}`, W / 2, y); x.textAlign = 'left';
   y += 60;
   /* исходные данные */
-  const mode = a.mode, isDisk = mode === 'circular' || mode === 'hss';
-  const sawName = ({bimetal:'Ленточная пила Bi-Metal', carbide:'Ленточная пила Carbide (твёрдый сплав)', circular:'Дисковая пила TCT (твердосплавная)', hss:'Дисковая пила HSS (быстрорежущая)'})[mode];
+  const mode = a.mode, isDisk = isDiskMode(mode);
+  const sawName = ({bimetal:'Ленточная пила Bi-Metal', carbide:'Ленточная пила Carbide (твёрдый сплав)', circular:'Дисковая пила TCT (твердосплавная)', cermet:'Дисковая пила CERMET', hss:'Дисковая пила HSS (быстрорежущая)'})[mode];
   const m = a.selectedMat;
   const corr = parseInt(q('corrRange').value, 10) || 0;
   const corrs = [];
@@ -1804,7 +1843,6 @@ async function renderReport(a){
   if (d.alt) toolRows.push(['Также подходят', d.alt]);
   else if (d.family && d.family !== d.series) toolRows.push(['Семейство', d.family]);
   toolRows.push([isDisk ? 'Число зубьев Z' : 'Шаг зуба', `${d.toolParamVal}${isDisk ? '' : ' TPI'}${d.toolParamSub ? '  (' + d.toolParamSub + ')' : ''}`]);
-  if (d.coating) toolRows.push(['Покрытие', d.coating]);
   y = rptTable(x, M, y, [Math.round(CW * 0.3), CW - Math.round(CW * 0.3)], toolRows, {zebra: true});
   y += 50;
   /* режимы */
@@ -2093,7 +2131,7 @@ const app = {
       size:q('sizeInput').value, wall:q('wallInput').value, dia:q('bladeDiaInput').value,
       z:q('zManualInput').value, rpm:q('rpmManualInput').value, corr:q('corrRange').value,
       runIn:this.runIn, bundle:this.bundle, bn:q('bundleCount').value, cpOn:this.customPitchEnabled, cp:this.customPitch, bw:q('bandWidthSelect').value,
-      diskTool:q('diskToolSelect').value, corrTarget:q('cermetCorrTarget').value, cermetRow:this.cermetRow, cermetVariant:this.cermetVariant };
+      corrTarget:q('cermetCorrTarget').value, cermetRow:this.cermetRow, cermetVariant:this.cermetVariant };
   },
   applySnapshot(st){
     if (!st) return;
@@ -2110,13 +2148,13 @@ const app = {
     if (st.bn) q('bundleCount').value = st.bn;
     q('bandWidthSelect').value = BAND_WIDTHS.includes(st.bw) ? st.bw : '';
     this.syncPitchUI();
-    if (['bimetal','carbide','circular','hss'].indexOf(st.mode) >= 0) this.mode = st.mode;
+    const savedMode = st.mode === 'circular' && st.diskTool === 'cermet' ? 'cermet' : st.mode;
+    if (['bimetal','carbide','circular','cermet','hss'].includes(savedMode)) this.mode = savedMode;
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.mode === this.mode));
-    q('modeLabel').textContent = ({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', hss:'HSS диск'})[this.mode];
+    q('modeLabel').textContent = ({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', cermet:'CERMET', hss:'HSS диск'})[this.mode];
     this.setShape(!!st.isPipe); this.applyModeUI();
     const m = st.mat && materialList.find(x => x.name === st.mat);
     if (m) this.selectMat(m, true);
-    q('diskToolSelect').value = st.diskTool === 'cermet' || st.diskTool === 'tct' ? st.diskTool : '';
     q('cermetCorrTarget').value = ['fz','vc'].includes(st.corrTarget) ? st.corrTarget : 'both';
     this.cermetRow = String(st.cermetRow || '');
     this.cermetVariant = st.cermetVariant === 'alt' ? 'alt' : 'base';
@@ -2156,7 +2194,7 @@ const app = {
   },
   bundleN(){ const n = Math.round(numVal('bundleCount')); return isFinite(n) ? Math.max(2, Math.min(30, n)) : 2; },
   syncBundleUI(){
-    const isDisk = this.mode === 'circular' || this.mode === 'hss';
+    const isDisk = isDiskMode(this.mode);
     q('bundleCard').classList.toggle('hidden', isDisk);
     q('bundleTitle').textContent = this.isPipe ? 'Резка в пакете (2 трубы)' : 'Пакет сплошного проката';
     q('bundleSub').textContent = this.isPipe ? 'Размер = ширина пакета, стенка удваивается' : 'Несколько прутков одного размера в ряд';
@@ -2222,7 +2260,7 @@ const app = {
     const st = this.snapshot();
     const item = { st, t: Date.now(),
       title: `${this.selectedMat.name} · ${d.desc}`,
-      sub: `${({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT', hss:'HSS'})[this.mode]} · ${d.toolParamVal} ${d.toolParamLbl}`,
+      sub: `${({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT', cermet:'CERMET', hss:'HSS'})[this.mode]} · ${d.toolParamVal} ${d.toolParamLbl}`,
       res: `${d.vc} м/мин · ${d.vf} мм/мин` };
     let h = store.get().hist || [];
     h = h.filter(x => JSON.stringify(x.st) !== JSON.stringify(st));
@@ -2262,7 +2300,7 @@ const app = {
         const kvB = KV_COEFF[eff] ? KV_COEFF[eff].bimetal : 1;
         const d = document.createElement('div');
         d.className = 'mat-item' + (this.selectedMat && this.selectedMat.name === m.name ? ' selected' : '');
-        const rows = this.mode === 'circular' && q('diskToolSelect').value === 'cermet' ? cermetCandidates(m.name) : null;
+        const rows = this.mode === 'cermet' ? cermetCandidates(m.name) : null;
         const hint = rows ? (rows.length ? (rows[0].match === 'марка' ? 'Excel' : 'аналог') : 'нет в Excel') : `Kv ${kvB.toFixed(2)}`;
         d.innerHTML = `<div><div class="mat-item-name">${m.name}</div><div class="mat-item-group">${m.group}</div></div><div class="mat-item-kv">${hint}</div>`;
         d.addEventListener('click', () => { this.selectMat(m); this.closeSheet(); });
@@ -2295,17 +2333,16 @@ const app = {
     const leftHSS = this.mode === 'hss' && mode !== 'hss';
     this.mode = mode;
     document.querySelectorAll('.tab').forEach(t => { t.classList.toggle('active', t.dataset.mode === mode); t.setAttribute('aria-pressed', t.dataset.mode === mode); });
-    const names = {bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', hss:'HSS диск'};
+    const names = {bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', cermet:'CERMET', hss:'HSS диск'};
     q('modeLabel').textContent = names[mode] || mode;
     this.applyModeUI();
     if (leftHSS && this._shapeBeforeHSS === false) this.setShape(false);
     this.queueCalc();
   },
   applyModeUI(){
-    const isDisk = this.mode === 'circular' || this.mode === 'hss';
+    const isDisk = isDiskMode(this.mode);
     const isHSS = this.mode === 'hss';
     q('bladeDiaSection').classList.toggle('hidden', !isDisk);
-    q('diskToolCard').classList.toggle('hidden', this.mode !== 'circular');
     this.syncCermetControls();
     q('corrSectionLabel').classList.remove('hidden');
     q('corrCard').classList.remove('hidden');
@@ -2328,7 +2365,7 @@ const app = {
   },
 
   syncCermetControls(){
-    const active = this.mode === 'circular' && q('diskToolSelect').value === 'cermet';
+    const active = this.mode === 'cermet';
     q('cermetCorrCard').classList.toggle('hidden', !active);
     const candidates = active && this.selectedMat ? cermetCandidates(this.selectedMat.name) : [];
     const rowCard = q('cermetRowCard'), rowSelect = q('cermetRowSelect');
@@ -2375,7 +2412,6 @@ const app = {
 
   attachEvents(){
     q('cermetCorrTarget').addEventListener('change', () => this.queueCalc());
-    q('diskToolSelect').addEventListener('change', () => { this.cermetRow = ''; this.cermetVariant = 'base'; this.syncCermetControls(); this.queueCalc(); });
     q('cermetRowSelect').addEventListener('change', e => { this.cermetRow = e.target.value; this.cermetVariant = 'base'; this.syncCermetControls(); this.queueCalc(); });
     q('cermetVariantSelect').addEventListener('change', e => { this.cermetVariant = e.target.value; this.syncCermetControls(); this.queueCalc(); });
     q('matTrigger').addEventListener('click', () => this.openSheet());
@@ -2493,7 +2529,7 @@ const app = {
 
   reset(){
     this.selectedMat=null; this.isPipe=false; this.runIn=false; this.bundle=false;
-    q('diskToolSelect').value=''; q('cermetCorrTarget').value='both'; this.cermetRow=''; this.cermetVariant='base';
+    q('cermetCorrTarget').value='both'; this.cermetRow=''; this.cermetVariant='base';
     this.customPitch=''; q('customPitchInput').value='';
     this.customPitchEnabled=false;
     q('bundleCount').value = '3';
@@ -2516,7 +2552,7 @@ const app = {
   calculate(scroll){
     const size = numVal('sizeInput');
     const wall = numVal('wallInput');
-    const isPipe = this.isPipe, isDisk = this.mode === 'circular' || this.mode === 'hss';
+    const isPipe = this.isPipe, isDisk = isDiskMode(this.mode);
     if (!this.selectedMat){
       if (scroll){ toast('Сначала выберите материал'); this.openSheet(); }
       return;
@@ -2536,11 +2572,7 @@ const app = {
     if (bad){ this.showEmpty(bad); if (scroll) toast(bad); return; }
     let data;
     if (isDisk){
-      if (this.mode === 'circular' && !q('diskToolSelect').value){
-        this.showEmpty('Выберите материал зуба диска: CERMET по Excel или твёрдый сплав TCT.');
-        return;
-      }
-      const isCermet = this.mode === 'circular' && q('diskToolSelect').value === 'cermet';
+      const isCermet = this.mode === 'cermet';
       const selection = this.syncCermetControls();
       if (isCermet && !selection.candidate){
         const msg = selection.candidates.length ? 'Выберите строку таблицы CERMET для этой марки' :
@@ -2548,7 +2580,7 @@ const app = {
         this.showEmpty(msg); if (scroll) toast(msg); return;
       }
       const corrPercent = parseInt(q('corrRange').value, 10) || 0;
-      data = calcDisk(this.mode, engineGroupFor(this.selectedMat), size, isPipe, isPipe ? wall : 0, diskDia, corrPercent,
+      data = calcDisk(this.mode, diskGroupFor(this.selectedMat), size, isPipe, isPipe ? wall : 0, diskDia, corrPercent,
         { z: filled('zManualInput') ? zM : 0, rpm: filled('rpmManualInput') ? rpmM : 0, matKey: this.selectedMat.key,
           corrTarget: q('cermetCorrTarget').value, cermet: isCermet ? selection.candidate : null, cermetVariant: this.cermetVariant });
     } else {
@@ -2589,7 +2621,6 @@ const app = {
     q('resTpiLbl').textContent = d.toolParamLbl || 'Z / шаг';
     q('resTpiSub').textContent = d.toolParamSub || '';
     q('resFamily').innerHTML = [d.blade ? `<b>${d.blade}</b>` : '', d.alt ? `Также подходят: <b>${d.alt}</b>` : (d.family ? `Семейство: <b>${d.family}</b>` : '')].filter(Boolean).join('<br>');
-    this.badge('resCoating', d.coating ? '● ' + d.coating : null);
     this.badge('resCarbideClass', d.carbideClass || null);
     q('resSpeed').textContent = d.vc != null ? d.vc : '—';
     q('resFeed').textContent = d.vf != null ? d.vf : '—';
@@ -2602,7 +2633,7 @@ const app = {
     if (showMini){
       this.mini('miniTeeth', d.teethInCut != null, 'resTeeth', d.teethInCut != null ? d.teethInCut.toFixed(1) : '—');
       this.mini('miniTeethWall', d.teethWall != null, 'resTeethWall', d.teethWall != null ? d.teethWall.toFixed(1) : '—');
-      this.mini('miniChip', d.chip_um != null && this.mode !== 'circular' && this.mode !== 'hss', 'resChip', d.chip_um != null ? d.chip_um.toFixed(1) : '—');
+      this.mini('miniChip', d.chip_um != null && !isDiskMode(this.mode), 'resChip', d.chip_um != null ? d.chip_um.toFixed(1) : '—');
       this.mini('miniProd', d.prod != null, 'resProd', d.prod != null ? d.prod.toFixed(1) : '—');
     }
 
