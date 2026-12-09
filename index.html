@@ -166,7 +166,7 @@ table.ref th{text-align:left;color:var(--text3);font-weight:700;text-transform:u
 table.ref td{padding:6px 8px;border-bottom:1px solid var(--border);color:var(--text2)}
 table.ref td:last-child{font-family:var(--mono);color:var(--accent);font-weight:600}
 table.ref tr:last-child td{border-bottom:none}
-.tab-bar{flex-shrink:0;position:fixed;bottom:0;left:0;right:0;height:calc(var(--tab-h) + var(--safe-bot));padding-bottom:var(--safe-bot);background:rgba(22,27,34,.92);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab-bar{flex-shrink:0;position:fixed;bottom:0;left:0;right:0;height:calc(var(--tab-h) + var(--safe-bot));padding-bottom:var(--safe-bot);background:rgba(22,27,34,.92);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .tab{border:none;background:transparent;color:var(--text3);font-family:inherit;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;touch-action:manipulation;user-select:none;transition:color .15s}
 .tab.active{color:var(--accent)}
 .tab:active{opacity:.7}
@@ -206,7 +206,7 @@ table.ref tr:last-child td{border-bottom:none}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
 @media(min-width:900px){
 .app-header{order:1;padding-left:28px;padding-right:24px}
-.tab-bar{order:2;position:static;height:auto;padding:0;background:var(--bg2);border-top:none;border-bottom:1px solid var(--border);backdrop-filter:none;-webkit-backdrop-filter:none;grid-template-columns:repeat(5,auto);justify-content:center;gap:6px;padding:8px 0}
+.tab-bar{order:2;position:static;height:auto;padding:0;background:var(--bg2);border-top:none;border-bottom:1px solid var(--border);backdrop-filter:none;-webkit-backdrop-filter:none;grid-template-columns:repeat(4,auto);justify-content:center;gap:6px;padding:8px 0}
 .tab{flex-direction:row;gap:8px;padding:9px 20px;border-radius:10px;font-size:12px}
 .tab.active{background:var(--accent-dim)}
 .tab-label{font-size:12px}
@@ -251,9 +251,9 @@ html[data-theme=light] input[type=range]::-webkit-slider-thumb{box-shadow:0 1px 
 .input-box input::placeholder{color:var(--text3);opacity:.55;font-weight:500}
 .input-box .ib-hint{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.3}
 .tip-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:var(--radius-sm);padding:10px 12px;margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--text2)}
-#steel45Catalogs summary{cursor:pointer;font-weight:700;color:var(--text)}
-#steel45Catalogs a{color:var(--blue)}
-#steel45Catalogs ul{padding-left:1.5em}
+#corrTargetCard{margin-bottom:12px}
+.corr-target-lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+#corrTarget.pitch-select{margin-top:0;font-family:inherit;font-size:14px;font-weight:600;padding:10px 36px 10px 12px;min-height:42px}
 .tip-card b{color:var(--text);display:block;margin-bottom:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .act-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .act-btn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:12px 10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-height:46px}
@@ -378,7 +378,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
       </div>
     </div>
     <div class="header-right">
-      <span class="ver-chip">v10.19</span>
+      <span class="ver-chip">v10.20</span>
       <button id="themeBtn" class="hdr-btn" title="Светлая / тёмная тема" aria-label="Тема">☀</button>
       <button id="resetBtn" title="Сброс">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
@@ -398,10 +398,6 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
     <button class="tab" data-mode="circular">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
       <span class="tab-label">TCT диск</span>
-    </button>
-    <button class="tab" data-mode="cermet">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m12 7 5 5-5 5-5-5z"/></svg>
-      <span class="tab-label">CERMET</span>
     </button>
     <button class="tab" data-mode="hss">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M8.46 8.46l1.42 1.42M14.12 14.12l1.42 1.42M8.46 15.54l1.42-1.42M14.12 9.88l1.42-1.42"/></svg>
@@ -441,18 +437,6 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
             <div class="mat-trigger-group" id="matTriggerGroup"></div>
           </div>
           <svg class="mat-trigger-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-
-        <div class="opt-card hidden" id="cermetRowCard">
-          <label class="opt-title" for="cermetRowSelect">В таблице несколько строк для этой марки</label>
-          <div class="opt-sub">Выберите строку: скорость Vc / подача fz.</div>
-          <select id="cermetRowSelect" class="pitch-select"></select>
-          <div class="opt-sub" id="cermetRowHint"></div>
-        </div>
-        <div class="opt-card hidden" id="cermetVariantCard">
-          <label class="opt-title" for="cermetVariantSelect">Состояние материала по таблице</label>
-          <select id="cermetVariantSelect" class="pitch-select"></select>
-          <div class="opt-sub" id="cermetVariantHint"></div>
         </div>
 
         <div class="section-label">Форма заготовки</div>
@@ -530,9 +514,9 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
             <span class="corr-title">Ручная корректировка</span>
             <span class="corr-val" id="corrValueDisplay">0%</span>
           </div>
-          <div id="cermetCorrCard" class="hidden">
-            <label for="cermetCorrTarget" class="opt-title">Применять процент к</label>
-            <select id="cermetCorrTarget" class="pitch-select">
+          <div id="corrTargetCard" class="hidden">
+            <label for="corrTarget" class="corr-target-lbl">Применять процент к</label>
+            <select id="corrTarget" class="pitch-select">
               <option value="both">Vc и fz</option>
               <option value="fz">Подаче на зуб fz</option>
               <option value="vc">Скорости резания Vc</option>
@@ -578,7 +562,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
             </div>
             <div id="resTpiSub" style="font-size:12px;color:var(--text3);margin-bottom:2px"></div>
             <div class="series-family" id="resFamily"></div>
-            <div class="coating-row">
+            <div class="coating-row hidden" id="coatingRow">
               <span id="resCarbideClass" class="badge-pill hidden"></span>
             </div>
           </div>
@@ -654,18 +638,6 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
             </div>
             <div class="status-details hidden" id="statusDetails"></div>
           </div>
-          <div id="resSource" class="tip-card hidden" aria-live="polite"></div>
-          <details id="steel45Catalogs" class="tip-card hidden">
-            <summary>Сталь 45 · сверка с каталогами</summary>
-            <p>Пределы относятся к указанной серии. Перед расчётом подачи для установленного диска введите число зубьев с маркировки.</p>
-            <ul>
-              <li>Сталь 45, 70–120 м/мин и 0,05–0,07 мм/зуб. <a href="https://svoger.ru/collection/diskovye-pily" target="_blank" rel="noopener noreferrer">SVOGER CERMET</a></li>
-              <li>Сплошная углеродистая сталь до 0,45% C, 70–120 м/мин и 0,05–0,07 мм/зуб. <a href="https://www.kanefusa.net/en/products/000316.html" target="_blank" rel="noopener noreferrer">Kanefusa ST-5</a></li>
-              <li>Углеродистая сталь до 0,45% C, 100–200 м/мин и 0,03–0,06 мм/зуб. <a href="https://www.kanefusa.net/en/products/000322.html" target="_blank" rel="noopener noreferrer">Kanefusa ST-5P</a></li>
-              <li>Пруток C45, 90–110 м/мин и 0,05–0,07 мм/зуб. <a href="https://www.ludex.eu/fotky38918/PILANA%20-%20katalog%202022.pdf#page=55" target="_blank" rel="noopener noreferrer">PILANA Metal Speed C, стр. 53</a></li>
-            </ul>
-            <p>Для диска Ø360 мм и прутка Ø100 мм диаграмма Kanefusa указывает Z=60. Для Ø350 мм в этой диаграмме строки нет. <a href="https://www.kanefusa.net/en/products/downloads/references/item/Cold%20saw%20blade%20Application%20chart.pdf" target="_blank" rel="noopener noreferrer">Диаграмма Kanefusa</a></p>
-          </details>
           <div id="resRationale"></div>
           <div id="matTip" class="tip-card hidden"></div>
           <div class="act-row">
@@ -709,7 +681,7 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
 </div>
 
 <script>
-/* ═══ Р-сталь калькулятор v10.19 ═══ */
+/* ═══ Р-сталь калькулятор v10.20 ═══ */
 
 const materialList = [
 {name:"А12",group:"Автоматная",key:"LowCarbon"},{name:"А20",group:"Автоматная",key:"LowCarbon"},{name:"А30",group:"Автоматная",key:"LowCarbon"},{name:"А40Г",group:"Автоматная",key:"LowCarbon"},{name:"АС11",group:"Автоматная",key:"LowCarbon"},{name:"АС14",group:"Автоматная",key:"LowCarbon"},{name:"АС35Г2",group:"Автоматная",key:"LowCarbon"},{name:"АС40",group:"Автоматная",key:"LowCarbon"},{name:"АЦ40Х",group:"Автоматная",key:"LowCarbon"},
@@ -804,7 +776,7 @@ const pipePitchMatrix = {
 
 const SOLID_PITCH_TABLE = [{min:0,max:15,pitch:"14/18"},{min:15,max:30,pitch:"8/12"},{min:30,max:40,pitch:"6/10"},{min:40,max:60,pitch:"5/8"},{min:60,max:80,pitch:"4/6"},{min:80,max:150,pitch:"3/4"},{min:150,max:300,pitch:"2/3"},{min:300,max:600,pitch:"1.4/2.0"},{min:600,max:1000,pitch:"1.0/1.5"},{min:1000,max:Infinity,pitch:"0.75/1.0"}];
 
-const allPitches = [{label:'14/18',tpi:16,zMetr:Z_PER_METER['14/18']},{label:'10/14',tpi:12,zMetr:Z_PER_METER['10/14']},{label:'8/12',tpi:10,zMetr:Z_PER_METER['8/12']},{label:'6/10',tpi:8,zMetr:Z_PER_METER['6/10']},{label:'5/8',tpi:6.5,zMetr:Z_PER_METER['5/8']},{label:'4/6',tpi:5,zMetr:Z_PER_METER['4/6']},{label:'3/4',tpi:3.5,zMetr:Z_PER_METER['3/4']},{label:'2/3',tpi:2.5,zMetr:Z_PER_METER['2/3']},{label:'1.4/2.0',tpi:1.7,zMetr:Z_PER_METER['1.4/2.0']},{label:'1.0/1.5',tpi:1.25,zMetr:Z_PER_METER['1.0/1.5']||69},{label:'1.0/1.25',tpi:1.125,zMetr:Z_PER_METER['1.0/1.25']||79},{label:'0.75/1.25',tpi:0.9,zMetr:Z_PER_METER['0.75/1.25']||67},{label:'0.75/1.0',tpi:0.875,zMetr:Z_PER_METER['0.75/1.0']||67},{label:'3',tpi:3,zMetr:Z_PER_METER['3']}];
+const allPitches = [{label:'14/18',tpi:16,zMetr:Z_PER_METER['14/18']},{label:'10/14',tpi:12,zMetr:Z_PER_METER['10/14']},{label:'8/12',tpi:10,zMetr:Z_PER_METER['8/12']},{label:'6/10',tpi:8,zMetr:Z_PER_METER['6/10']},{label:'5/8',tpi:6.5,zMetr:Z_PER_METER['5/8']},{label:'4/6',tpi:5,zMetr:Z_PER_METER['4/6']},{label:'3/4',tpi:3.5,zMetr:Z_PER_METER['3/4']},{label:'2/3',tpi:2.5,zMetr:Z_PER_METER['2/3']},{label:'1.4/2.0',tpi:1.7,zMetr:Z_PER_METER['1.4/2.0']},{label:'1.0/1.5',tpi:1.25,zMetr:Z_PER_METER['1.0/1.5']},{label:'1.0/1.25',tpi:1.125,zMetr:Z_PER_METER['1.0/1.25']},{label:'0.75/1.25',tpi:1.0,zMetr:Z_PER_METER['0.75/1.25']},{label:'0.75/1.0',tpi:0.875,zMetr:Z_PER_METER['0.75/1.0']},{label:'3',tpi:3,zMetr:Z_PER_METER['3']}];
 
 KV_COEFF.Titan={bimetal:0.50,carbide:0.55};
 KV_COEFF.Copper={bimetal:1.10,carbide:1.20};
@@ -819,17 +791,17 @@ const CARBIDE_MIN_TPI = 3.5;
 const CARBIDE_MIN_PITCH = '3/4';
 
 const CIRCULAR_PARAMS = {
-  "Низкоуглеродистая": {vc:110, fz:0.06, vr:[110,140], fr:[0.05,0.07]},
-  "Конструкционная": {vc:110, fz:0.06, vr:[110,140], fr:[0.05,0.07]},
-  "Углеродистая": {vc:110, fz:0.06, vr:[90,120], fr:[0.05,0.07]},
-  "Автоматная": {vc:140, fz:0.08, vr:[120,160], fr:[0.07,0.09]},
-  "Низколегированная": {vc:100, fz:0.06, vr:[85,115], fr:[0.05,0.07]},
-  "Легированная": {vc:95, fz:0.05, vr:[80,110], fr:[0.04,0.06]},
-  "Подшипниковая / пружинная": {vc:77.5, fz:0.045, vr:[65,90], fr:[0.035,0.055]},
-  "Инструментальная": {vc:62.5, fz:0.04, vr:[50,75], fr:[0.03,0.05]},
-  "Азотируемая": {vc:55, fz:0.0375, vr:[45,65], fr:[0.03,0.045]},
-  "Мартенситная / ферритная": {vc:70, fz:0.045, vr:[55,85], fr:[0.04,0.05]},
-  "Нержавейка": {vc:45, fz:0.04, vr:[35,55], fr:[0.03,0.05]},
+  "Низкоуглеродистая": {vc:120, fz:0.065, vr:[110,140], fr:[0.05,0.07]},
+  "Конструкционная": {vc:120, fz:0.065, vr:[110,140], fr:[0.05,0.07]},
+  "Углеродистая": {vc:110, fz:0.065, vr:[90,125], fr:[0.05,0.07]},
+  "Автоматная": {vc:125, fz:0.07, vr:[95,160], fr:[0.06,0.09]},
+  "Низколегированная": {vc:100, fz:0.065, vr:[85,115], fr:[0.05,0.07]},
+  "Легированная": {vc:95, fz:0.055, vr:[75,115], fr:[0.04,0.07]},
+  "Подшипниковая / пружинная": {vc:80, fz:0.048, vr:[65,90], fr:[0.035,0.055]},
+  "Инструментальная": {vc:60, fz:0.037, vr:[45,75], fr:[0.03,0.05]},
+  "Азотируемая": {vc:55, fz:0.038, vr:[45,65], fr:[0.03,0.045]},
+  "Мартенситная / ферритная": {vc:65, fz:0.042, vr:[55,85], fr:[0.03,0.05]},
+  "Нержавейка": {vc:48, fz:0.045, vr:[35,55], fr:[0.03,0.055]},
   "Жаропрочная": {vc:22.5, fz:0.03, vr:[15,30], fr:[0.02,0.04]},
   "Титан": {vc:50, fz:0.04, vr:[50,120], fr:[0.03,0.10]},
   "Алюминий": {vc:700, fz:0.1},
@@ -856,7 +828,7 @@ const HSS_PARAMS = {
 };
 
 function isDiskMode(mode){
-  return mode === 'circular' || mode === 'cermet' || mode === 'hss';
+  return mode === 'circular' || mode === 'hss';
 }
 
 const DISK_MAX_DEPTH = {125:40,140:45,165:55,185:65,200:75,230:85,250:90,300:100,315:110,350:100,400:130,450:160,500:200,550:220,600:240,700:280,800:320,900:365,1000:400,1200:450,1500:560};
@@ -892,7 +864,7 @@ function diskGroupFor(mat){
   if (/Автоматн/i.test(group)) return 'Автоматная';
   if (/38Х2МЮА|34CrAlNi7/i.test(mat.name)) return 'Азотируемая';
   if (/подшипник|рессор|пружин/i.test(group)) return 'Подшипниковая / пружинная';
-  if (/мартенсит|феррит/i.test(group) || /^(AISI (4[01234]0)|X20Cr13)$/.test(mat.name)) return 'Мартенситная / ферритная';
+  if (/мартенсит|феррит/i.test(group) || /^(AISI 4\d\d[A-Z]?|X\d+Cr(?:Mo|Ni)?\d+)/.test(mat.name)) return 'Мартенситная / ферритная';
   if (/низколегирован/i.test(group) || /^(18ХГТ|20Х|16MnCr5|20CrMo5)$/.test(mat.name)) return 'Низколегированная';
   return engineGroupFor(mat);
 }
@@ -1341,6 +1313,7 @@ function calcBand(ctx){
     tech = "Ленточная Bi-Metal";
     altSeries = bs.candidates.filter(x => x !== bs.series && seriesMakes(x, tpiLabel, bw));
     if (bs.supported){ seriesName = bs.series; rationale = `Кандидаты: ${bs.candidates.join(', ')} → ${bs.series}`; }
+    else if (!isPipe && catalogPitches('PROCUT').includes(tpiLabel)) { seriesName = "—"; alerts.push({type:'warning', text:`Шаг ${tpiLabel} выпускается только в серии PROCUT (для труб и профиля). Для сплошного проката выберите другой шаг.`}); rationale = `Шаг ${tpiLabel} только для труб/профиля`; }
     else if (customPitchUsed && pitchObj.custom) { seriesName = "—"; alerts.push({type:'warning', text:`Шаг ${tpiLabel} — нестандартный, в каталоге Bichamp такого нет. Режимы посчитаны для него, серию подберите по своей пиле.`}); rationale = `Шаг ${tpiLabel} вне каталога`; }
     else if (bw) { seriesName = "—"; rationale = `Шаг ${tpiLabel} не выпускается в ширине ${fmtWidth(bw)} мм`; }
     else { seriesName = "CB-PRO (карбид)"; alerts.push({type:'warning', text:`Шаг ${tpiLabel} не поддерживается биметаллическими сериями — рекомендуется Carbide (CB-PRO).`}); rationale = `Шаг ${tpiLabel} вне биметаллических серий`; }
@@ -1371,6 +1344,7 @@ function calcBand(ctx){
   if (bw && customPitchUsed && !made.has(tpiLabel)) alerts.push({type:'danger', text:`Шаг ${tpiLabel} в ширине ${fmtWidth(bw)} мм не выпускается. Есть: ${[...made].sort((a, b) => parsePitchToken(a).avg_tpi - parsePitchToken(b).avg_tpi).join(', ')}.`});
   if (stainlessShift) alerts.push({type:'info', text:`Шаг увеличен для нержавейки/дуплекса → ${tpiLabel}.`});
   if (ctx.runIn) alerts.push({type:'secondary', text:`Режим обкатки: ${sawType==='bimetal'?'скорость 80% / подача 60%':'скорость 70% / подача 40%'}.`});
+  if (ctx.corrPercent) alerts.push({type:'secondary', text:`Коррекция ${ctx.corrPercent > 0 ? '+' : ''}${ctx.corrPercent}%`});
   if (gulletLimited) alerts.push({type:'warning', text:`Подача снижена до ${Math.round(F)} мм/мин: при большей стружка не помещается во впадине зуба (лимит 15 %).`});
   if (feedLimited && !gulletLimited) alerts.push({type:'warning', text:`Подача ограничена лимитом ${isPipe?'трубы (60':'сплошн. (50'} мм/мин) для защиты зуба.`});
 
@@ -1425,13 +1399,8 @@ const GROUP_SIGMA = {
 function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   const o = opts || {};
   const isHSS = kind === 'hss';
-  const params = o.cermet
-    ? {...cermetValues(o.cermet.row, o.cermetVariant), coat:null}
-    : ((isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)[group]
-       || (isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)["Легированная"]);
-  const sourceInfo = o.cermet ? cermetSourceText(o.cermet, o.cermetVariant) :
-    isHSS ? 'Источник: стартовые режимы HSS по группе материала' :
-      'Источник: базовые режимы калькулятора по группе материала';
+  const params = (isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)[group]
+    || (isHSS ? HSS_PARAMS : CIRCULAR_PARAMS)["Легированная"];
   const vcBase = params.vc, fzBase = params.fz;
   const sigmaB = (o.matKey && GROUP_SIGMA[o.matKey]) || GROUP_SIGMA[group] || 700;
   const rangeTxt = params.vr ? ` · справочно: Vc ${params.vr[0]}–${params.vr[1]} м/мин, fz ${params.fr[0]}–${params.fr[1]} мм/зуб` : '';
@@ -1470,10 +1439,10 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   if (!isHSS && isPipe && wall < 7){
     return { error:true, tech:"Дисковая TCT", series:"—",
       desc:`Диск Ø${diskDia} · труба ${size}×${wall} мм`, family:'',
-      toolParamVal:'—', toolParamLbl:'Z', toolParamSub:'расчёт TCT/CERMET: стенка от 7 мм',
+      toolParamVal:'—', toolParamLbl:'Z', toolParamSub:'расчёт TCT: стенка от 7 мм',
       vc:null, vf:null, timeMin:0, teethInCut:null, teethWall:null,
       chip_um:null, prod:null, kv:null, coating:null, carbideClass:null,
-      alerts:[{type:'warning', text:'Этот расчёт TCT/CERMET предназначен для труб со стенкой от 7 мм. Для тонкой стенки проверьте применимость диска и рекомендации производителя.'}],
+      alerts:[{type:'warning', text:'Этот расчёт TCT предназначен для труб со стенкой от 7 мм. Для тонкой стенки проверьте применимость диска и рекомендации производителя.'}],
       rationale:'', bandLike:false, variants:null, fz:null };
   }
   if (isPipe && wall >= size / 2){
@@ -1487,27 +1456,32 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   }
 
   const corr = 1 + (corrPercent || 0) / 100;
-  const target = o.cermet ? o.corrTarget : 'both';
+  const target = ['vc', 'fz', 'both'].includes(o.corrTarget) ? o.corrTarget : 'both';
   let vc = vcBase * (target === 'fz' ? 1 : corr);
   const fz = fzBase * (target === 'vc' ? 1 : corr);
   const autoRpm = 1000 * vc / (Math.PI * diskDia);
-  let rpm = o.cermet ? autoRpm : Math.max(1, Math.round(autoRpm));
+  let rpm = Math.max(1, Math.round(autoRpm));
   if (o.rpm > 0){
     const rpmRec = +rpm.toFixed(2);
     rpm = o.rpm;
     vc = Math.PI * diskDia * rpm / 1000;
-    if (o.cermet){
-      alerts.push({type:'info', text:`Обороты заданы вручную: ${rpm} об/мин → Vc ${vc.toFixed(1)} м/мин; табличному значению с коррекцией соответствует ${rpmRec} об/мин. Проверьте возможности диска и станка.`});
-    } else {
-      const lo = params.vr ? params.vr[0] : vcBase * 0.7, hi = params.vr ? params.vr[1] : vcBase * 1.3;
-      if (vc > hi * 1.02) alerts.push({type:'danger', text:`Обороты ${rpm} об/мин дают Vc ${vc.toFixed(0)} м/мин — выше справочного диапазона (${Math.round(hi)} м/мин). Расчётные обороты: ${rpmRec} об/мин.`});
-      else if (vc < lo * 0.98) alerts.push({type:'warning', text:`Обороты ${rpm} об/мин дают Vc ${vc.toFixed(0)} м/мин — ниже справочного диапазона (от ${Math.round(lo)} м/мин). Расчётные обороты: ${rpmRec} об/мин.`});
-      else alerts.push({type:'info', text:`Обороты станка заданы вручную: ${rpm} об/мин → Vc ${vc.toFixed(0)} м/мин (расчётные ${rpmRec} об/мин).`});
-    }
+    const lo = params.vr ? params.vr[0] : vcBase * 0.7, hi = params.vr ? params.vr[1] : vcBase * 1.3;
+    if (vc > hi * 1.02) alerts.push({type:'danger', text:`Обороты ${rpm} об/мин дают Vc ${vc.toFixed(0)} м/мин — выше справочного диапазона (${Math.round(hi)} м/мин). Расчётные обороты: ${rpmRec} об/мин.`});
+    else if (vc < lo * 0.98) alerts.push({type:'warning', text:`Обороты ${rpm} об/мин дают Vc ${vc.toFixed(0)} м/мин — ниже справочного диапазона (от ${Math.round(lo)} м/мин). Расчётные обороты: ${rpmRec} об/мин.`});
+    else alerts.push({type:'info', text:`Обороты станка заданы вручную: ${rpm} об/мин → Vc ${vc.toFixed(0)} м/мин (расчётные ${rpmRec} об/мин).`});
   }
 
   const shownRpm = o.rpm > 0 ? rpm : +rpm.toFixed(2);
   const shownVc = +vc.toFixed(2);
+  const mkCorrInfo = (zVal, rawFeed) => {
+    if (!corrPercent) return '';
+    const refRpm = o.rpm > 0 ? o.rpm : Math.max(1, Math.round(1000 * vcBase / (Math.PI * diskDia)));
+    const delta = +(100 * (rawFeed / (fzBase * zVal * refRpm) - 1)).toFixed(2);
+    const scope = target === 'vc' ? 'Vc' : target === 'fz' ? 'fz' : 'Vc и fz';
+    const sign = corrPercent > 0 ? '+' : '';
+    const deltaSign = delta >= 0 ? '+' : '';
+    return `Коррекция ${scope} ${sign}${corrPercent}% (Vf ${deltaSign}${delta}%${o.rpm > 0 && target === 'vc' ? ', фиксированные обороты' : ''})`;
+  };
   /* Проверка своего диска: для тонкостенной трубы (HSS) допустимо 2–4 зуба в стенке,
      для сплошного проката и толстостенной трубы — 3–5 зубьев в резе. */
   const zCheck = (Z, Zrec, tic, thin) => {
@@ -1541,7 +1515,8 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     const Zrec = Math.ceil(Math.PI * diskDia / T / 10) * 10;
     const Z = o.z > 0 ? o.z : Zrec;
     const actualPitch = Math.PI * diskDia / Z;
-    const vf = Number((fz * Z * rpm).toPrecision(5));
+    const rawFeed = fz * Z * rpm;
+    const vf = Number(rawFeed.toPrecision(5));
     const timeMin = size / vf;
     const chord = 2 * Math.sqrt(Math.max(0, wall * (size - wall)));
     const teethInCut = chord / actualPitch;
@@ -1555,15 +1530,16 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     const chip_um = +(fz * 1000).toFixed(0);
     alerts.push({type:'info', text:`Тонкостенная труба: шаг T=${T} мм по таблице D×S → Z = ${Z}`});
     alerts.push({type:'info', text:`Ориентировочная мощность резания ≈ ${powerKw} кВт (ширина пропила ~${bKerf} мм)`});
-    if (corrPercent) alerts.push({type:'secondary', text:`Коррекция ${corrPercent>0?'+':''}${corrPercent}%`});
+    const correctionInfo = mkCorrInfo(Z, rawFeed);
+    if (correctionInfo) alerts.push({type:'secondary', text:correctionInfo});
     return { mode:kind, tech:"Дисковая пила HSS", series:"HSS DMo5",
-      family:"HSS (быстрорежущий диск)", desc:`Диск Ø${diskDia} мм · труба ${size}×${wall} мм`,
+      family:"HSS (быстрорежущий диск)", correctionInfo, desc:`Диск Ø${diskDia} мм · труба ${size}×${wall} мм`,
       toolParamVal: Z, toolParamLbl:'зубьев Z',
       toolParamSub:`зубьев в стенке ≈ ${teethInCut.toFixed(1)}`,
-      vc:Math.round(vc), vf, rpm, fz:+fz.toFixed(4), timeMin, teethInCut, teethWall:teethInCut,
+      vc:shownVc, vf, rpm:shownRpm, fz:+fz.toFixed(4), timeMin, teethInCut, teethWall:teethInCut,
       chip_um, prod, kv:null, powerKw, bKerf, carbideClass:null,
-      alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${rpm} об/мин · Vc ${Math.round(vc)} м/мин · P ≈ ${powerKw} кВт${rangeTxt}`,
-      sourceInfo, bandLike:true, variants:null };
+      alerts, rationale:`fz ${fz.toFixed(3)} мм/зуб · n ${shownRpm} об/мин · Vc ${shownVc} м/мин · P ≈ ${powerKw} кВт${rangeTxt}`,
+      bandLike:true, variants:null };
   }
 
   const R = diskDia / 2;
@@ -1581,7 +1557,7 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
 
   const variants = [3, 4, 5].map(zi => {
     const T = L / zi;
-    const Z = o.cermet ? evenCeil(Math.PI * diskDia / T) : roundZ(Math.PI * diskDia / T);
+    const Z = roundZ(Math.PI * diskDia / T);
     const rawFeed = fz * Z * rpm;
     const vf = Number(rawFeed.toPrecision(5));
     const tSec = 60 * size / rawFeed;
@@ -1612,7 +1588,7 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   const bKerf = isHSS
     ? Math.max(1.6, +(0.008 * diskDia).toFixed(1))
     : Math.max(2.0, +(0.0085 * diskDia).toFixed(1));
-  const powerKw = o.cermet ? null : +((sigmaB * bKerf * Math.max(0.75, teethInCut) * fz * vc) / (60000 * 0.75)).toFixed(2);
+  const powerKw = +((sigmaB * bKerf * Math.max(0.75, teethInCut) * fz * vc) / (60000 * 0.75)).toFixed(2);
   const chip_um = +(fz * 1000).toFixed(0);
 
   if (isPipe && wall >= 7 && !isHSS){
@@ -1620,24 +1596,15 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
   } else if (!isPipe){
     alerts.push({type:'info', text:`Сплошной прокат: дуга контакта L=${L.toFixed(1)} мм, расчётный Z=${Zrec}`});
   }
-  if (powerKw != null) alerts.push({type:'info', text:`Ориентировочная мощность резания ≈ ${powerKw} кВт (ширина пропила ~${bKerf} мм)`});
-  let correctionInfo = '';
-  if (corrPercent){
-    const refRpm = o.rpm > 0 ? o.rpm : 1000 * vcBase / (Math.PI * diskDia);
-    const delta = +(100 * (rawFeed / (fzBase * Zopt * refRpm) - 1)).toFixed(2);
-    const scope = target === 'vc' ? 'Vc' : target === 'fz' ? 'fz' : 'Vc и fz';
-    correctionInfo = o.cermet
-      ? `Коррекция ${scope} ${corrPercent > 0 ? '+' : ''}${corrPercent}%. Изменение Vf при том же Z: ${delta >= 0 ? '+' : ''}${delta}%${o.rpm > 0 ? ' (фиксированные обороты)' : ''}.`
-      : `Коррекция ${corrPercent > 0 ? '+' : ''}${corrPercent}%`;
-    alerts.push({type:'secondary', text:correctionInfo});
-  }
+  alerts.push({type:'info', text:`Ориентировочная мощность резания ≈ ${powerKw} кВт (ширина пропила ~${bKerf} мм)`});
+  const correctionInfo = mkCorrInfo(Zopt, rawFeed);
+  if (correctionInfo) alerts.push({type:'secondary', text:correctionInfo});
   const zLabel = o.z > 0 ? 'Заданный диск' : 'Расчётный диск';
 
   return { mode:kind, tech: isHSS?"Дисковая пила HSS":"Дисковая пила TCT",
-    series: isHSS ? "HSS DMo5" : (o.cermet ? "CERMET" : "Carbide-Tipped"),
-    family: isHSS ? "HSS (быстрорежущий диск)" : (o.cermet ? "CERMET" : "TCT (твердосплавные напайки)"),
+    series: isHSS ? "HSS DMo5" : "TCT / CERMET",
+    family: isHSS ? "HSS (быстрорежущий диск)" : "Твёрдый сплав / кермет (усреднённые режимы)",
     correctionInfo,
-    sourceInfo,
     desc:`Диск Ø${diskDia} мм · ${isPipe?`труба ${size}×${wall} мм`:`пруток ${size} мм`}`,
     toolParamVal: Zopt, toolParamLbl:'зубьев Z',
     toolParamSub:`${zLabel} · в резе ≈ ${teethInCut.toFixed(1)}`,
@@ -1645,7 +1612,7 @@ function calcDisk(kind, group, size, isPipe, wall, diskDia, corrPercent, opts){
     timeMin, teethInCut, teethWall,
     chip_um, prod, kv:null, powerKw, bKerf,
     carbideClass:null,
-    alerts, rationale:`fz ${+fz.toFixed(5)} мм/зуб · n ${shownRpm} об/мин · Vc ${shownVc} м/мин · L ${L.toFixed(1)} мм${powerKw == null ? '' : ` · P ≈ ${powerKw} кВт`}${rangeTxt}`,
+    alerts, rationale:`fz ${+fz.toFixed(5)} мм/зуб · n ${shownRpm} об/мин · Vc ${shownVc} м/мин · L ${L.toFixed(1)} мм · P ≈ ${powerKw} кВт${rangeTxt}`,
     bandLike:true,
     variants:{ L, list:variants, opt:{ label:zLabel, Z:Zopt, T:Topt, vf:vfOpt, tSec:tOpt } } };
 }
@@ -1693,13 +1660,13 @@ function buildKnowledge(){
   const order = Object.keys(CIRCULAR_PARAMS);
   const cell = (p) => p ? `<td class="num">${p.vc}${p.vr ? `<br><span style="color:var(--text3);font-size:10.5px">${p.vr[0]}–${p.vr[1]}</span>` : ''}</td><td class="num">${p.fz.toFixed(3)}${p.fr ? `<br><span style="color:var(--text3);font-size:10.5px">${p.fr[0]}–${p.fr[1]}</span>` : ''}</td>` : '<td></td><td></td>';
   q('kbDisk').innerHTML =
-    `<table class="ref tight"><thead><tr><th>Группа</th><th class="num">TCT Vc</th><th class="num">TCT fz</th><th class="num">HSS Vc</th><th class="num">HSS fz</th></tr></thead><tbody>`
+    `<table class="ref tight"><thead><tr><th>Группа</th><th class="num">TCT/CERMET Vc</th><th class="num">TCT/CERMET fz</th><th class="num">HSS Vc</th><th class="num">HSS fz</th></tr></thead><tbody>`
     + order.map(g => `<tr><td>${g}</td>${cell(CIRCULAR_PARAMS[g])}${cell(HSS_PARAMS[g])}</tr>`).join('')
     + `</tbody></table>`
-    + `<p class="src">Откройте вкладку CERMET для режимов из Excel. Для найденных марок используются значения листа «режимы резания»; другие значения этой таблицы для ленточных и HSS пил не назначаются. Kv показан справочно и не умножается на режим.</p>`
+    + `<p class="src">На вкладке «TCT диск» используются усреднённые режимы для дисков TCT и CERMET. При необходимости уточнить скорость Vc или подачу на зуб fz под конкретную серию диска используйте ручную корректировку ±20%.</p>`
     + `<p class="src">Vc — м/мин, fz — мм/зуб. Крупно — стартовое значение калькулятора, мелко — справочный диапазон. Для сталей HSS начальная скорость соответствует верхней границе выбранной группы. Где диапазона нет, значение оценочное.</p>`
-    + `<p class="src">Источники: Kinkelder (серия TCT CX, KINS' RED Stainless), Cutek Tools, The Blade Mfg (HSS DMo5 / Co5), Hoffmann Group, Cold Saw Blade Store.</p>`
-    + `<p><b>Выбор Z.</b> Сплошной прокат — 3–4 зуба в резе, толстостенная труба — 3–5, тонкостенная труба — шаг по таблице D×S. Если вводите свой диск, в резе должно быть 3–5 зубьев — иначе калькулятор не выдаст режимы. HSS — только трубы и профиль; TCT — сплошной прокат и трубы со стенкой от 7 мм.</p>`;
+    + `<p class="src">Источники: Kinkelder (серия TCT CX, KINS' RED Stainless), Cutek Tools, The Blade Mfg (HSS DMo5 / Co5), Hoffmann Group, Cold Saw Blade Store, сводная таблица режимов CERMET.</p>`
+    + `<p><b>Выбор Z.</b> Сплошной прокат — 3–4 зуба в резе, толстостенная труба — 3–5, тонкостенная труба — шаг по таблице D×S. Если вводите свой диск, в резе должно быть 3–5 зубьев (для тонкостенной трубы HSS — 2–4). HSS — только трубы и профиль; TCT — сплошной прокат и трубы со стенкой от 7 мм.</p>`;
   q('kbFormulas').innerHTML =
     `<p><b>Дисковая пила</b></p><ul>`
     + `<li><code>n = 1000·Vc / (π·D)</code> — обороты, об/мин</li>`
@@ -1743,7 +1710,7 @@ function buildKnowledge(){
     + `<li>Дробные размеры можно вводить и через запятую, и через точку.</li></ul>`;
 }
 
-const APP_VERSION = 'v10.19';
+const APP_VERSION = 'v10.20';
 /* ═══════════════ ОТЧЁТ НА БЛАНКЕ АО «Р-СТАЛЬ» (A4, PNG / PDF) ═══════════════ */
 const RPT = { W: 1654, H: 2339, blue: '#054DA2', ink: '#111827', ink2: '#374151', ink3: '#6B7280', line: '#C9D3E3', head: '#EAF1FB',
   F: 'Arial, "Helvetica Neue", -apple-system, "Segoe UI", Roboto, sans-serif' };
@@ -1815,7 +1782,7 @@ async function renderReport(a){
   y += 60;
   /* исходные данные */
   const mode = a.mode, isDisk = isDiskMode(mode);
-  const sawName = ({bimetal:'Ленточная пила Bi-Metal', carbide:'Ленточная пила Carbide (твёрдый сплав)', circular:'Дисковая пила TCT (твердосплавная)', cermet:'Дисковая пила CERMET', hss:'Дисковая пила HSS (быстрорежущая)'})[mode];
+  const sawName = ({bimetal:'Ленточная пила Bi-Metal', carbide:'Ленточная пила Carbide (твёрдый сплав)', circular:'Дисковая пила TCT / CERMET', hss:'Дисковая пила HSS (быстрорежущая)'})[mode];
   const m = a.selectedMat;
   const corr = parseInt(q('corrRange').value, 10) || 0;
   const corrs = [];
@@ -1824,7 +1791,6 @@ async function renderReport(a){
   const wp = String(d.desc).replace(/^Диск[^·]*·\s*/, '');
   const inRows = [['Тип пилы', sawName], ['Материал', `${m.name} — ${m.group}`], ['Заготовка', wp.charAt(0).toUpperCase() + wp.slice(1)]];
   if (isDisk){
-    if (d.sourceInfo) inRows.push(['Источник режима', d.sourceInfo]);
     const z = q('zManualInput').value.trim(), rpm = q('rpmManualInput').value.trim();
     inRows.push(['Диск', `Ø ${numVal('bladeDiaInput') || 350} мм${z ? ', Z = ' + z + ' (задан)' : ''}`]);
     if (rpm) inRows.push(['Обороты станка', `${rpm} об/мин (заданы)`]);
@@ -1969,105 +1935,11 @@ const LOOKALIKE = {'а':'a','в':'b','е':'e','ё':'e','к':'k','м':'m','н':'h
 function normSearch(str){
   return String(str).toLowerCase().replace(/[\s\-_.·,/()]/g,'').replace(/[авеёкмнорстух]/g, ch => LOOKALIKE[ch]);
 }
-/* Лист «режимы резания», строки 5–66 файла пользователя (2024), столбцы D–K.
-   Числа в скобках и комментарии сохранены отдельно; коэффициенты здесь не применяются. */
-const CERMET_ROWS = [
-  {"row":5,"grades":["12Х15Г9НД","12Х17Г8Н4Д"],"aliases":[],"group":"хромо-никеле-марганцевая  аустенитная сталь","key":"CorrosionResistant","sigma":"не менее 640","hb":"217","vc":[50.0],"fz":[0.05],"vcRaw":"50","fzRaw":"0.05","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":6,"grades":["12Х18Н9"],"aliases":["20Х13Н4Г9","12Х17Г9АН4","10Х14Г14Н4Т"],"group":"коррозионно-стойкая жаропрочная сталь","key":"CorrosionResistant","sigma":"не менее 530","hb":"170","vc":[50.0],"fz":[0.05],"vcRaw":"50","fzRaw":"0.05","vcNote":"","fzNote":"","kvCarbide":"0.85","kvHss":"0.35","kvCarbideNote":"Kv=1,0 при HB - 179 в горячекатанном состоянии","kvHssNote":""},
-  {"row":7,"grades":["12Х18Н10Е","ЭП47"],"aliases":[],"group":"коррозионно-стойкая обыкновенная сталь","key":"CorrosionResistant","sigma":"740","hb":"","vc":[50.0],"fz":[0.055],"vcRaw":"50","fzRaw":"0.055","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":8,"grades":["08Х18Н10"],"aliases":["10Х18Н9","07Х18Н10","03Х18Н11"],"group":"коррозионно-стойкая обыкновенная сталь","key":"CorrosionResistant","sigma":"не менее 510","hb":"170","vc":[50.0],"fz":[0.05],"vcRaw":"50","fzRaw":"0.05","vcNote":"","fzNote":"","kvCarbide":"1.1","kvHss":"0.35","kvCarbideNote":"при Ϭв - 510МПа и НВ - 143","kvHssNote":""},
-  {"row":9,"grades":["03Х18Н10"],"aliases":["04Х18Н10","ЭП550","ЭИ842"],"group":"коррозионно-стойкая обыкновенная сталь","key":"CorrosionResistant","sigma":"не менее 440","hb":"179","vc":[50.0],"fz":[0.055],"vcRaw":"50","fzRaw":"0.055","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":10,"grades":["07Х18Н13М2"],"aliases":["03Х16Н15М3","03Х17Н14М3","ЭИ432","ЭИ448"],"group":"коррозионно-стойкая обыкновенная сталь","key":"CorrosionResistant","sigma":"не менее 520","hb":"217","vc":[50.0],"fz":[0.05],"vcRaw":"50","fzRaw":"0.05","vcNote":"","fzNote":"","kvCarbide":"0.4","kvHss":"0.36","kvCarbideNote":"в отожжённом состоянии HB - 182 и Ϭв=630МПа","kvHssNote":""},
-  {"row":11,"grades":["08Х13"],"aliases":["ЭИ496"],"group":"коррозионно-стойкая жаропрочная сталь","key":"CorrosionResistant","sigma":"не менее 539","hb":"229","vc":[63.0],"fz":[0.04],"vcRaw":"63","fzRaw":"0.04","vcNote":"","fzNote":"","kvCarbide":"1.4","kvHss":"0.7","kvCarbideNote":"в закалённом и отпущенном состоянии HB 149..159 и Ϭв=588","kvHssNote":""},
-  {"row":12,"grades":["12Х13","15Х13Л"],"aliases":[],"group":"коррозионно-стойкая жаропрочная сталь","key":"CorrosionResistant","sigma":"до 680","hb":"220","vc":[63.0],"fz":[0.04],"vcRaw":"63","fzRaw":"0.04","vcNote":"","fzNote":"","kvCarbide":"0.8","kvHss":"0.5","kvCarbideNote":"в закалённом и отпущенном состоянии при 235HB и Ϭв=735МПа","kvHssNote":""},
-  {"row":13,"grades":["20Х13","30Х13","40Х13"],"aliases":["14Х17Н2","12Х13"],"group":"коррозионно-стойкая жаропрочная сталь","key":"CorrosionResistant","sigma":"до 780","hb":"277","vc":[63.0],"fz":[0.04],"vcRaw":"63","fzRaw":"0.04","vcNote":"","fzNote":"","kvCarbide":"0,7..0,6","kvHss":"0,4..0,3","kvCarbideNote":"при закалке и отпуске при 340HB и Ϭв=730МПа","kvHssNote":""},
-  {"row":14,"grades":["95Х18","ЭИ229"],"aliases":[],"group":"коррозионно-стойкая жаропрочная сталь","key":"CorrosionResistant","sigma":"до 780","hb":"270","vc":[60.0],"fz":[0.03],"vcRaw":"60","fzRaw":"0.03","vcNote":"","fzNote":"","kvCarbide":"0.85","kvHss":"0.3","kvCarbideNote":"в отожженном состоянии при 217HB и Ϭв=700МПа","kvHssNote":""},
-  {"row":15,"grades":["ст3","ст5","ст6"],"aliases":[],"group":"сталь углеродистая обыкновенного качества","key":"LowCarbon","sigma":"390","hb":"111..156","vc":[135.0],"fz":[0.07],"vcRaw":"135","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"1,8 (1,2)","kvHss":"1,6 (1,2)","kvCarbideNote":"в горячекатанном состоянии при 124HB и Ϭв=410МПа (в скобках - для ст6.)","kvHssNote":""},
-  {"row":16,"grades":["08","10"],"aliases":[],"group":"сталь углеродистая качественная","key":"LowCarbon","sigma":"350","hb":"до 137","vc":[130.0],"fz":[0.07],"vcRaw":"130","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"2.1","kvHss":"1.6","kvCarbideNote":"в горячекатанном состоянии при 140HB и Ϭв=330МПа","kvHssNote":""},
-  {"row":17,"grades":["15","20"],"aliases":[],"group":"сталь углеродистая качественная","key":"LowCarbon","sigma":"370","hb":"","vc":[120.0],"fz":[0.06],"vcRaw":"120","fzRaw":"0.06","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":18,"grades":["30"],"aliases":["25"],"group":"сталь углеродистая качественная","key":"Carbon","sigma":"","hb":"","vc":[120.0],"fz":[0.07],"vcRaw":"120","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":19,"grades":["35"],"aliases":["30Г"],"group":"сталь углеродистая качественная","key":"Carbon","sigma":"","hb":"","vc":[120.0],"fz":[0.07],"vcRaw":"120","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":20,"grades":["40"],"aliases":["35","45","40Г"],"group":"сталь углеродистая качественная","key":"Carbon","sigma":"","hb":"","vc":[120.0],"fz":[0.07],"vcRaw":"120","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":21,"grades":["45"],"aliases":["40Х","50","50Г2"],"group":"сталь углеродистая качественная","key":"Carbon","sigma":"530","hb":"156-197","vc":[115.0],"fz":[0.07,0.05],"vcRaw":"115","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"для материалов с повышенными физ.-мех.свойствами - под прокалку (повышенная прочность, твёрдость, Ϭв до 620 и 220НВ.","kvCarbide":"1","kvHss":"1","kvCarbideNote":"","kvHssNote":""},
-  {"row":22,"grades":["50"],"aliases":["45","50Г","50Г2","55"],"group":"сталь углеродистая качественная","key":"Carbon","sigma":"","hb":"","vc":[100.0],"fz":[0.07],"vcRaw":"100","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"1","kvHss":"0.7","kvCarbideNote":"","kvHssNote":""},
-  {"row":23,"grades":["65","70"],"aliases":[],"group":"сталь углеродистая качественная","key":"Carbon","sigma":"","hb":"","vc":[90.0],"fz":[0.07],"vcRaw":"90","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":24,"grades":["75"],"aliases":["70","80"],"group":"сталь углеродистая качественная","key":"Carbon","sigma":"","hb":"","vc":[82.0],"fz":[0.06],"vcRaw":"82","fzRaw":"0.06","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":25,"grades":["85"],"aliases":["70","75","80"],"group":"сталь углеродистая высококачественная","key":"Carbon","sigma":"","hb":"","vc":[70.0],"fz":[0.06],"vcRaw":"70","fzRaw":"0.06","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":27,"grades":["A12"],"aliases":["А20"],"group":"сталь конструкционная повышенной обрабатываемости","key":"LowCarbon","sigma":"до 510","hb":"160","vc":[115.0],"fz":[0.06],"vcRaw":"115","fzRaw":"0.06","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":28,"grades":["A35"],"aliases":[],"group":"сталь конструкционная повышенной обрабатываемости","key":"LowCarbon","sigma":"520","hb":"до 200","vc":[100.0],"fz":[0.06],"vcRaw":"100","fzRaw":"0.06","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":29,"grades":["А40Г"],"aliases":[],"group":"сталь автоматная","key":"LowCarbon","sigma":"590","hb":"до 229","vc":[95.0],"fz":[0.06],"vcRaw":"95","fzRaw":"0.06","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":30,"grades":["АС14"],"aliases":[],"group":"сталь автоматная","key":"LowCarbon","sigma":"420","hb":"170","vc":[120.0],"fz":[0.07],"vcRaw":"120","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":31,"grades":["28Г","30Г"],"aliases":[],"group":"стали низколегированные","key":"LowAlloyTool","sigma":"540","hb":"до 197","vc":[94.0],"fz":[0.07],"vcRaw":"94","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"1","kvHss":"0.8","kvCarbideNote":"В нормализованном состоянии при 149-197НВ","kvHssNote":""},
-  {"row":32,"grades":["45Г2"],"aliases":["50Г2"],"group":"сталь конструкционная легированная","key":"LowAlloyTool","sigma":"800","hb":"до 240","vc":[85.0],"fz":[0.07],"vcRaw":"85","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"0.8","kvHss":"0.55","kvCarbideNote":"","kvHssNote":""},
-  {"row":33,"grades":["20ГЛ","20ГСЛ"],"aliases":[],"group":"сталь для отливок (обыкновенная)","key":"LowAlloyTool","sigma":"550","hb":"140..187","vc":[115.0],"fz":[0.07,0.05],"vcRaw":"115","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"для поавышенной твёрдости (до 187НВ)","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":34,"grades":["20Г2"],"aliases":[],"group":"сталь конструкционная легированная","key":"LowAlloyTool","sigma":"480","hb":"187","vc":[112.0],"fz":[0.07,0.05],"vcRaw":"112","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"при Ϭв до 686МПа","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":35,"grades":["35Г2"],"aliases":["40Х"],"group":"сталь конструкционная легированная","key":"LowAlloyTool","sigma":"до 670","hb":"207","vc":[103.0],"fz":[0.07],"vcRaw":"103","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":36,"grades":["45Г2"],"aliases":["50Г2"],"group":"сталь конструкционная легированная","key":"LowAlloyTool","sigma":"","hb":"","vc":[89.0],"fz":[0.07,0.05],"vcRaw":"89","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"с повышенными фмз.-мех. свойствами","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":37,"grades":["50Г2"],"aliases":["45Г2","60Г"],"group":"сталь конструкционная легированная","key":"LowAlloyTool","sigma":"до 590","hb":"229","vc":[85.0],"fz":[0.07],"vcRaw":"85","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":38,"grades":["25ГС"],"aliases":[],"group":"сталь конструкционная легированная","key":"LowAlloyTool","sigma":"","hb":"","vc":[110.0],"fz":[0.07],"vcRaw":"110","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":39,"grades":["12МХ"],"aliases":[],"group":"Сталь жаропрочная низколегированная","key":"LowAlloyTool","sigma":"","hb":"","vc":[112.0],"fz":[0.07],"vcRaw":"112","fzRaw":"0.07","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"1.6","kvCarbideNote":"","kvHssNote":""},
-  {"row":40,"grades":["14ХГС"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[116.0],"fz":[0.07,0.05],"vcRaw":"116","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":41,"grades":["20ХГС"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[100.0],"fz":[0.07,0.05],"vcRaw":"100","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":42,"grades":["30ХМ","30ХМА"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[100.0],"fz":[0.07,0.05],"vcRaw":"100","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":43,"grades":["35ХМ","35ХМА","32ХМ1А","34ХМА"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[95.0],"fz":[0.07,0.05],"vcRaw":"95","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":44,"grades":["38ХГМ","38ХМА","40ХГМА","40ХМ"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[90.0],"fz":[0.06,0.04],"vcRaw":"90","fzRaw":"0,06 (0,04)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":45,"grades":["50ХМ","45ХН","40ХН"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[80.0],"fz":[0.05,0.035],"vcRaw":"80","fzRaw":"0,05 (0,035)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":46,"grades":["40Х2Н2МА","40ХГН2М"],"aliases":["38Х2Н2МА"],"group":"Сталь конструкционная легированная","key":"LowAlloyTool","sigma":"","hb":"","vc":[80.0],"fz":[0.07,0.05],"vcRaw":"80","fzRaw":"0,07 (0,05)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":47,"grades":["20ХГНМ"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[95.0],"fz":[0.05,0.07],"vcRaw":"95","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":48,"grades":["25ХГНМ","30ХГНМ"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[92.0],"fz":[0.05,0.07],"vcRaw":"92","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":49,"grades":["38ХГНМ"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[80.0],"fz":[0.05,0.07],"vcRaw":"80","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":50,"grades":["45ХГНМ"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[76.0],"fz":[0.05,0.07],"vcRaw":"76","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":51,"grades":["18Х","18ХГ","20Х","20ХГ"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[115.0],"fz":[0.05,0.07],"vcRaw":"115","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"пониженнйо прочности","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":52,"grades":["30Х"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[100.0],"fz":[0.05,0.07],"vcRaw":"100","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"Пониженной прочности","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":53,"grades":["40Х","45Х"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[80.0],"fz":[0.05,0.07],"vcRaw":"80","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"Пониженной прочности","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":54,"grades":["50ХГА"],"aliases":[],"group":"Сталь из таблицы CERMET","key":"LowAlloyTool","sigma":"","hb":"","vc":[78.0],"fz":[0.05,0.07],"vcRaw":"78","fzRaw":"0,05 (0,07)","vcNote":"","fzNote":"пониженной прочности","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":55,"grades":["ШХ15"],"aliases":["ШХ9","ШХ12"],"group":"Сталь конструкционная легированная","key":"LowAlloyTool","sigma":"","hb":"","vc":[80.0],"fz":[0.05],"vcRaw":"80","fzRaw":"0.05","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":56,"grades":["9ХС","9Х1"],"aliases":["ХВГ","ХВГС"],"group":"Сталь конструкционная легированная","key":"LowAlloyTool","sigma":"","hb":"","vc":[80.0],"fz":[0.05],"vcRaw":"80","fzRaw":"0.05","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":57,"grades":["50ХГСФА"],"aliases":[],"group":"Сталь конструкционная легированная","key":"LowAlloyTool","sigma":"","hb":"","vc":[60.0,89.0],"fz":[0.04,0.05],"vcRaw":"60 (89)","fzRaw":"0,04 (0,05)","vcNote":"Пониженной прочности","fzNote":"пониженной прочности","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":58,"grades":["85Х5ФЮТР","95Х5ГМ"],"aliases":[],"group":"Сталь инструментальная","key":"ToolAlloy","sigma":"","hb":"","vc":[60.0],"fz":[0.03],"vcRaw":"60","fzRaw":"0.03","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":59,"grades":["X12МФ"],"aliases":["Х6ВФ","Х12Ф1","Х12ВМ"],"group":"Сталь инструментальная штамповая","key":"ToolAlloy","sigma":"","hb":"","vc":[60.0],"fz":[0.03],"vcRaw":"60","fzRaw":"0.03","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":60,"grades":["4Х5МФС"],"aliases":["50Х2НМФ1ЮТР","4Х5МФ1С","4Х4ВМФС"],"group":"Сталь инструментальная штамповая","key":"ToolAlloy","sigma":"","hb":"","vc":[63.0],"fz":[0.04],"vcRaw":"63","fzRaw":"0.04","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":61,"grades":["35Х5ВМС"],"aliases":["50Х2НМФ1ЮТР"],"group":"Сталь инструментальная штамповая","key":"ToolAlloy","sigma":"","hb":"","vc":[63.0],"fz":[0.04],"vcRaw":"63","fzRaw":"0.04","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":62,"grades":["Р2М9"],"aliases":[],"group":"Сталь инструментальная быстрорежущая","key":"HSS","sigma":"","hb":"","vc":[45.0],"fz":[0.03],"vcRaw":"45","fzRaw":"0.03","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":63,"grades":["Р6М5"],"aliases":[],"group":"Сталь инструментальная быстрорежущая","key":"HSS","sigma":"","hb":"","vc":[60.0],"fz":[0.03],"vcRaw":"60","fzRaw":"0.03","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":64,"grades":["Р6М5Ф3","Р6М5Ф4"],"aliases":[],"group":"Сталь инструментальная быстрорежущая","key":"HSS","sigma":"","hb":"","vc":[45.0],"fz":[0.03],"vcRaw":"45","fzRaw":"0.03","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":65,"grades":["Р18"],"aliases":["Р12"],"group":"Сталь инструментальная быстрорежущая","key":"HSS","sigma":"","hb":"","vc":[63.0],"fz":[0.04],"vcRaw":"63","fzRaw":"0.04","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""},
-  {"row":66,"grades":["6ХВ2С"],"aliases":["6Х3ФС","85ХФ","У7Л"],"group":"Сталь инструментальная штамповая","key":"ToolAlloy","sigma":"","hb":"","vc":[60.0],"fz":[0.03],"vcRaw":"60","fzRaw":"0.03","vcNote":"","fzNote":"","kvCarbide":"","kvHss":"","kvCarbideNote":"","kvHssNote":""}
-];
-function cermetCandidates(name){
-  const n = normSearch(name || '');
-  if (!n) return [];
-  const direct = CERMET_ROWS.filter(r => r.grades.some(g => normSearch(g) === n));
-  if (direct.length) return direct.map(row => ({row, match:'марка'}));
-  return CERMET_ROWS.filter(r => r.aliases.some(g => normSearch(g) === n))
-    .map(row => ({row, match:'аналог / заменитель'}));
-}
-function addCermetMaterials(){
-  const existing = new Set(materialList.map(m => normSearch(m.name)));
-  CERMET_ROWS.forEach(r => [...r.grades, ...r.aliases].forEach(name => {
-    const n = normSearch(name);
-    if (!existing.has(n)){
-      materialList.push({name, group: r.group + ' · Excel CERMET', key:r.key});
-      existing.add(n);
-    }
-  }));
-}
-function cermetValues(row, variant){
-  const alt = variant === 'alt';
-  return {vc:row.vc[alt && row.vc.length > 1 ? 1 : 0], fz:row.fz[alt && row.fz.length > 1 ? 1 : 0]};
-}
-function cermetSourceText(candidate, variant){
-  const r = candidate.row, v = cermetValues(r, variant);
-  const info = [`Источник: Excel «режимы резания», строка ${r.row}; ${candidate.match}: ${r.grades.join(', ')}`,
-    `В таблице: Vc ${r.vcRaw} м/мин, fz ${r.fzRaw} мм/зуб`,
-    `Выбрано до коррекции: Vc ${v.vc} м/мин, fz ${v.fz} мм/зуб`];
-  if (variant === 'alt') info.push('Значения в скобках: ' + ([r.vcNote, r.fzNote].filter((x,i,a) => x && a.indexOf(x)===i).join('; ') || 'условие в таблице не указано'));
-  if (r.hb) info.push('Таблица, графа G (HB): ' + r.hb);
-  if (r.sigma) info.push('Таблица, графа F (σв): ' + r.sigma + ' МПа');
-  if (r.kvCarbide) info.push('Kv тв. сп. (справочно): ' + r.kvCarbide + (r.kvCarbideNote ? ' (' + r.kvCarbideNote + ')' : ''));
-  if (r.kvHss) info.push('Kv бр. р. (справочно): ' + r.kvHss + (r.kvHssNote ? ' (' + r.kvHssNote + ')' : ''));
-  info.push('Kv автоматически не применяется');
-  return info.join(' · ');
+function pluralMarks(n){
+  const mod10 = n % 10, mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return 'марка';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'марки';
+  return 'марок';
 }
 function toast(msg){
   const t = q('toast'); t.textContent = msg; t.classList.add('show');
@@ -2105,13 +1977,11 @@ const mascot = {
 };
 const app = {
   mode:'bimetal', isPipe:false, runIn:false, bundle:false, selectedMat:null,
-  cermetRow:'', cermetVariant:'base',
   customPitch:'', customPitchEnabled:false, _t:null, _statusExpanded:false,
 
   init(){
-    addCermetMaterials();
     materialList.forEach(m => { m._n = normSearch(m.name); m._g = normSearch(m.group); });
-    q('matCountHint').textContent = `· ${materialList.length} марок, вкл. AISI / EN / DIN`;
+    q('matCountHint').textContent = `· ${materialList.length} ${pluralMarks(materialList.length)}, вкл. AISI / EN / DIN`;
     this.applyTheme(store.get().theme || 'dark');
     q('bandWidthSelect').innerHTML = '<option value="">Не задана — любая</option>'
       + BAND_WIDTHS.map(w => `<option value="${w}">${fmtWidth(w)} мм</option>`).join('');
@@ -2131,7 +2001,7 @@ const app = {
       size:q('sizeInput').value, wall:q('wallInput').value, dia:q('bladeDiaInput').value,
       z:q('zManualInput').value, rpm:q('rpmManualInput').value, corr:q('corrRange').value,
       runIn:this.runIn, bundle:this.bundle, bn:q('bundleCount').value, cpOn:this.customPitchEnabled, cp:this.customPitch, bw:q('bandWidthSelect').value,
-      corrTarget:q('cermetCorrTarget').value, cermetRow:this.cermetRow, cermetVariant:this.cermetVariant };
+      corrTarget:q('corrTarget').value };
   },
   applySnapshot(st){
     if (!st) return;
@@ -2148,17 +2018,14 @@ const app = {
     if (st.bn) q('bundleCount').value = st.bn;
     q('bandWidthSelect').value = BAND_WIDTHS.includes(st.bw) ? st.bw : '';
     this.syncPitchUI();
-    const savedMode = st.mode === 'circular' && st.diskTool === 'cermet' ? 'cermet' : st.mode;
-    if (['bimetal','carbide','circular','cermet','hss'].includes(savedMode)) this.mode = savedMode;
+    const savedMode = st.mode === 'cermet' ? 'circular' : st.mode;
+    if (['bimetal','carbide','circular','hss'].includes(savedMode)) this.mode = savedMode;
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.mode === this.mode));
-    q('modeLabel').textContent = ({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', cermet:'CERMET', hss:'HSS диск'})[this.mode];
+    q('modeLabel').textContent = ({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', hss:'HSS диск'})[this.mode];
     this.setShape(!!st.isPipe); this.applyModeUI();
     const m = st.mat && materialList.find(x => x.name === st.mat);
     if (m) this.selectMat(m, true);
-    q('cermetCorrTarget').value = ['fz','vc'].includes(st.corrTarget) ? st.corrTarget : 'both';
-    this.cermetRow = String(st.cermetRow || '');
-    this.cermetVariant = st.cermetVariant === 'alt' ? 'alt' : 'base';
-    this.syncCermetControls();
+    q('corrTarget').value = ['fz','vc'].includes(st.corrTarget) ? st.corrTarget : 'both';
     this._restoring = false;
     (this._syncChecks || []).forEach(f => f());
     this.queueCalc();
@@ -2215,7 +2082,6 @@ const app = {
     L.push(`${d.tech}${d.series && d.series !== '—' ? ' · ' + d.series : ''}`);
     if (d.blade) L.push(d.blade);
     L.push(`Материал: ${this.selectedMat.name} (${this.selectedMat.group})`);
-    if (d.sourceInfo) L.push(d.sourceInfo);
     if (d.correctionInfo) L.push(d.correctionInfo);
     L.push(d.desc);
     L.push(`${d.toolParamLbl}: ${d.toolParamVal}${d.toolParamSub ? ' (' + d.toolParamSub + ')' : ''}`);
@@ -2260,7 +2126,7 @@ const app = {
     const st = this.snapshot();
     const item = { st, t: Date.now(),
       title: `${this.selectedMat.name} · ${d.desc}`,
-      sub: `${({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT', cermet:'CERMET', hss:'HSS'})[this.mode]} · ${d.toolParamVal} ${d.toolParamLbl}`,
+      sub: `${({bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT', hss:'HSS'})[this.mode]} · ${d.toolParamVal} ${d.toolParamLbl}`,
       res: `${d.vc} м/мин · ${d.vf} мм/мин` };
     let h = store.get().hist || [];
     h = h.filter(x => JSON.stringify(x.st) !== JSON.stringify(st));
@@ -2300,9 +2166,7 @@ const app = {
         const kvB = KV_COEFF[eff] ? KV_COEFF[eff].bimetal : 1;
         const d = document.createElement('div');
         d.className = 'mat-item' + (this.selectedMat && this.selectedMat.name === m.name ? ' selected' : '');
-        const rows = this.mode === 'cermet' ? cermetCandidates(m.name) : null;
-        const hint = rows ? (rows.length ? (rows[0].match === 'марка' ? 'Excel' : 'аналог') : 'нет в Excel') : `Kv ${kvB.toFixed(2)}`;
-        d.innerHTML = `<div><div class="mat-item-name">${m.name}</div><div class="mat-item-group">${m.group}</div></div><div class="mat-item-kv">${hint}</div>`;
+        d.innerHTML = `<div><div class="mat-item-name">${m.name}</div><div class="mat-item-group">${m.group}</div></div><div class="mat-item-kv">Kv ${kvB.toFixed(2)}</div>`;
         d.addEventListener('click', () => { this.selectMat(m); this.closeSheet(); });
         frag.appendChild(d);
       });
@@ -2312,14 +2176,12 @@ const app = {
   selectMat(mat, silent){
     this.selectedMat = mat;
     if (!silent){
-      this.cermetRow = ''; this.cermetVariant = 'base';
       let r = (store.get().recent || []).filter(n => n !== mat.name); r.unshift(mat.name); store.set({recent: r.slice(0, 6)});
     }
     const t = q('matTrigger'); t.classList.add('selected');
     t.querySelector('.mat-icon').textContent = this.groupEmoji(mat);
     const n = q('matTriggerName'); n.textContent = mat.name; n.classList.remove('placeholder');
     q('matTriggerGroup').textContent = mat.group;
-    this.syncCermetControls();
     this.queueCalc();
   },
   groupEmoji(mat){
@@ -2333,7 +2195,7 @@ const app = {
     const leftHSS = this.mode === 'hss' && mode !== 'hss';
     this.mode = mode;
     document.querySelectorAll('.tab').forEach(t => { t.classList.toggle('active', t.dataset.mode === mode); t.setAttribute('aria-pressed', t.dataset.mode === mode); });
-    const names = {bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', cermet:'CERMET', hss:'HSS диск'};
+    const names = {bimetal:'Bi-Metal', carbide:'Carbide', circular:'TCT диск', hss:'HSS диск'};
     q('modeLabel').textContent = names[mode] || mode;
     this.applyModeUI();
     if (leftHSS && this._shapeBeforeHSS === false) this.setShape(false);
@@ -2343,7 +2205,7 @@ const app = {
     const isDisk = isDiskMode(this.mode);
     const isHSS = this.mode === 'hss';
     q('bladeDiaSection').classList.toggle('hidden', !isDisk);
-    this.syncCermetControls();
+    q('corrTargetCard').classList.toggle('hidden', !isDisk);
     q('corrSectionLabel').classList.remove('hidden');
     q('corrCard').classList.remove('hidden');
     q('runInCard').classList.toggle('hidden', isDisk);
@@ -2364,41 +2226,6 @@ const app = {
     }
   },
 
-  syncCermetControls(){
-    const active = this.mode === 'cermet';
-    q('cermetCorrCard').classList.toggle('hidden', !active);
-    const candidates = active && this.selectedMat ? cermetCandidates(this.selectedMat.name) : [];
-    const rowCard = q('cermetRowCard'), rowSelect = q('cermetRowSelect');
-    rowCard.classList.toggle('hidden', candidates.length < 2);
-    let candidate = null;
-    if (candidates.length === 1) candidate = candidates[0];
-    else if (candidates.length > 1){
-      rowSelect.replaceChildren(new Option('Выберите строку из Excel…', ''));
-      candidates.forEach(c => {
-        const r = c.row;
-        rowSelect.add(new Option(`Стр. ${r.row}: ${String(r.vc[0]).replace('.', ',')} / ${String(r.fz[0]).replace('.', ',')}`, String(r.row)));
-      });
-      rowSelect.value = this.cermetRow;
-      candidate = candidates.find(c => String(c.row.row) === rowSelect.value) || null;
-      const r = candidate && candidate.row;
-      q('cermetRowHint').textContent = r ? [r.hb ? `HB ${r.hb}` : '', r.sigma ? `σв ${r.sigma} МПа` : ''].filter(Boolean).join(' · ') || 'Свойства материала в строке не указаны.' : 'Vc — м/мин, fz — мм/зуб. Характеристики появятся после выбора.';
-    }
-    const variantCard = q('cermetVariantCard'), variantSelect = q('cermetVariantSelect');
-    const hasAlt = !!candidate && (candidate.row.vc.length > 1 || candidate.row.fz.length > 1);
-    variantCard.classList.toggle('hidden', !hasAlt);
-    if (hasAlt){
-      const base = cermetValues(candidate.row, 'base'), alt = cermetValues(candidate.row, 'alt');
-      variantSelect.replaceChildren(
-        new Option(`Основной: ${String(base.vc).replace('.', ',')} / ${String(base.fz).replace('.', ',')}`, 'base'),
-        new Option(`В скобках: ${String(alt.vc).replace('.', ',')} / ${String(alt.fz).replace('.', ',')}`, 'alt'));
-      variantSelect.value = this.cermetVariant;
-      const r = candidate.row;
-      q('cermetVariantHint').textContent = 'Vc — м/мин / fz — мм/зуб. Для значений в скобках: ' +
-        ([r.vcNote, r.fzNote].filter((x,i,a) => x && a.indexOf(x)===i).join('; ') || 'условие в таблице не указано.');
-    }
-    return {candidates, candidate};
-  },
-
   setShape(pipe){
     this.isPipe = pipe;
     q('btnShapeSolid').classList.toggle('active', !pipe);
@@ -2411,9 +2238,7 @@ const app = {
   },
 
   attachEvents(){
-    q('cermetCorrTarget').addEventListener('change', () => this.queueCalc());
-    q('cermetRowSelect').addEventListener('change', e => { this.cermetRow = e.target.value; this.cermetVariant = 'base'; this.syncCermetControls(); this.queueCalc(); });
-    q('cermetVariantSelect').addEventListener('change', e => { this.cermetVariant = e.target.value; this.syncCermetControls(); this.queueCalc(); });
+    q('corrTarget').addEventListener('change', () => this.queueCalc());
     q('matTrigger').addEventListener('click', () => this.openSheet());
     q('sheetOverlay').addEventListener('click', () => this.closeSheet());
     q('matSearchInput').addEventListener('input', e => {
@@ -2529,7 +2354,7 @@ const app = {
 
   reset(){
     this.selectedMat=null; this.isPipe=false; this.runIn=false; this.bundle=false;
-    q('cermetCorrTarget').value='both'; this.cermetRow=''; this.cermetVariant='base';
+    q('corrTarget').value='both';
     this.customPitch=''; q('customPitchInput').value='';
     this.customPitchEnabled=false;
     q('bundleCount').value = '3';
@@ -2572,17 +2397,10 @@ const app = {
     if (bad){ this.showEmpty(bad); if (scroll) toast(bad); return; }
     let data;
     if (isDisk){
-      const isCermet = this.mode === 'cermet';
-      const selection = this.syncCermetControls();
-      if (isCermet && !selection.candidate){
-        const msg = selection.candidates.length ? 'Выберите строку таблицы CERMET для этой марки' :
-          `Для марки ${this.selectedMat.name} в таблице CERMET нет данных. Выберите другую марку или режим TCT.`;
-        this.showEmpty(msg); if (scroll) toast(msg); return;
-      }
       const corrPercent = parseInt(q('corrRange').value, 10) || 0;
       data = calcDisk(this.mode, diskGroupFor(this.selectedMat), size, isPipe, isPipe ? wall : 0, diskDia, corrPercent,
         { z: filled('zManualInput') ? zM : 0, rpm: filled('rpmManualInput') ? rpmM : 0, matKey: this.selectedMat.key,
-          corrTarget: q('cermetCorrTarget').value, cermet: isCermet ? selection.candidate : null, cermetVariant: this.cermetVariant });
+          corrTarget: q('corrTarget').value });
     } else {
       data = calcBand({
         mat: this.selectedMat, sawType: this.mode, isPipe, size, wall,
@@ -2622,6 +2440,7 @@ const app = {
     q('resTpiSub').textContent = d.toolParamSub || '';
     q('resFamily').innerHTML = [d.blade ? `<b>${d.blade}</b>` : '', d.alt ? `Также подходят: <b>${d.alt}</b>` : (d.family ? `Семейство: <b>${d.family}</b>` : '')].filter(Boolean).join('<br>');
     this.badge('resCarbideClass', d.carbideClass || null);
+    q('coatingRow').classList.toggle('hidden', !d.carbideClass);
     q('resSpeed').textContent = d.vc != null ? d.vc : '—';
     q('resFeed').textContent = d.vf != null ? d.vf : '—';
     q('resTime').textContent = d.error ? '—' : formatTime(d.timeMin);
@@ -2652,9 +2471,6 @@ const app = {
 
     this._statusExpanded = false;
     this.renderStatus(d.alerts || []);
-    q('resSource').textContent = [d.sourceInfo, d.correctionInfo].filter(Boolean).join(' · ');
-    q('steel45Catalogs').classList.toggle('hidden', !(d.series === 'CERMET' && !this.isPipe && this.selectedMat?.name === '45'));
-    q('resSource').classList.toggle('hidden', !d.sourceInfo);
     q('resRationale').textContent = (d.kv != null ? `Kv = ${d.kv.toFixed(2)} · ` : '') + (d.rationale || '');
     const tipEl = q('matTip'), mat = this.selectedMat;
     let tip = mat ? MAT_TIPS[engineGroupFor(mat)] : '';

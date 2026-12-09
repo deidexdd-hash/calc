@@ -1,6 +1,6 @@
 /* Р-сталь калькулятор — service worker.
    При выпуске новой версии поменяйте VERSION — старый кеш удалится сам. */
-const VERSION = 'v10.19';
+const VERSION = 'v10.20';
 const CACHE = 'bichamp-calc-' + VERSION;
 const ASSETS = [
   './',
