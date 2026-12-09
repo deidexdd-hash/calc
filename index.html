@@ -306,11 +306,40 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .mat-item-fav{font-size:10px;color:var(--accent);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-left:6px}
 @media(min-width:900px){#toast{bottom:30px}}
-@media print{.tab-bar,.app-header,.col-inputs,#kb,.act-row,.brand-footer{display:none!important}body{background:#fff;color:#000}#results{opacity:1;transform:none}}
+@media print{.tab-bar,.app-header,.col-inputs,#kb,.act-row,.brand-footer,#snowCanvas,#snowmanWrap{display:none!important}html.snow-on #matTrigger::after,html.snow-on .input-box::after,html.snow-on .opt-card::after,html.snow-on .metric-card::after,html.snow-on #emptyState::after,html.snow-on .series-card::after{display:none!important}body{background:#fff;color:#000}#results{opacity:1;transform:none}}
+/* ═══ Зимняя тема: снег, сугробы, снеговик ═══ */
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120;display:none}
+html.snow-on #snowCanvas{display:block}
+html.snow-on #snowBtn{color:#7dd3fc;border-color:rgba(125,211,252,.45);background:rgba(56,189,248,.14)}
+html.snow-on[data-theme=light] #snowBtn{color:#0284c7;border-color:rgba(2,132,199,.4);background:rgba(2,132,199,.1)}
+html.snow-on #matTrigger,html.snow-on .input-box,html.snow-on .opt-card,html.snow-on .metric-card,html.snow-on #emptyState{position:relative}
+html.snow-on #matTrigger::after,html.snow-on .input-box::after,html.snow-on .opt-card::after,html.snow-on .metric-card::after,html.snow-on #emptyState::after{content:'';position:absolute;top:-4px;left:10px;right:10px;height:10px;pointer-events:none;z-index:2;background-repeat:no-repeat;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0,8 C18,1 38,0 56,5 C74,9 92,2 114,2 C136,2 152,8 170,4 C183,1 194,3 200,8 L200,10 C180,11 160,7 136,10 C112,12 88,8 62,10 C38,12 18,9 0,10 Z' fill='%23eef6ff' fill-opacity='.92'/%3E%3C/svg%3E")}
+html.snow-on .input-box:nth-of-type(even)::after,html.snow-on .opt-card:nth-of-type(even)::after,html.snow-on .metric-card:nth-of-type(even)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0,7 C16,2 30,3 48,6 C68,9 88,1 112,3 C132,5 154,1 174,4 C188,6 195,4 200,7 L200,10 C176,9 152,12 126,9 C100,7 74,11 48,10 C26,9 12,11 0,10 Z' fill='%23eef6ff' fill-opacity='.9'/%3E%3C/svg%3E")}
+html.snow-on .series-card::after{content:'';position:absolute;top:0;left:0;right:0;height:10px;pointer-events:none;z-index:2;border-radius:var(--radius) var(--radius) 0 0;background-repeat:no-repeat;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L240,0 L240,6 C220,10 198,3 174,7 C150,11 128,4 102,7 C78,10 54,3 30,7 C16,9 6,6 0,5 Z' fill='%23eef6ff' fill-opacity='.9'/%3E%3C/svg%3E")}
+html.snow-on[data-theme=light] #matTrigger::after,html.snow-on[data-theme=light] .input-box::after,html.snow-on[data-theme=light] .opt-card::after,html.snow-on[data-theme=light] .metric-card::after,html.snow-on[data-theme=light] #emptyState::after{filter:drop-shadow(0 1px 1.5px rgba(59,130,246,.28));opacity:.96}
+html.snow-on[data-theme=light] .series-card::after{filter:drop-shadow(0 1px 1.5px rgba(59,130,246,.24));opacity:.96}
+#snowmanWrap{position:fixed;right:14px;bottom:10px;width:82px;z-index:110;display:none;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));transition:transform .2s}
+html.snow-on #snowmanWrap{display:block}
+html.snow-on[data-theme=light] #snowmanWrap{filter:drop-shadow(0 4px 10px rgba(15,23,42,.22))}
+#snowmanWrap:active{transform:scale(.94)}
+#snowmanWrap.hop{animation:smHop .75s cubic-bezier(.34,1.56,.64,1)}
+#snowmanSvg{width:100%;height:auto;display:block;overflow:visible}
+#smBody{transform-box:fill-box;transform-origin:50% 92%;animation:smSway 4.2s ease-in-out infinite}
+#smArmR{transform-box:fill-box;transform-origin:8% 85%;animation:smWave 2.8s ease-in-out infinite}
+#smScarf{transform-box:fill-box;transform-origin:15% 15%;animation:smScarf 2.4s ease-in-out infinite}
+#smEyes{transform-box:fill-box;transform-origin:50% 50%;animation:smBlink 4.8s ease-in-out infinite}
+@keyframes smSway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+@keyframes smWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-18deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-14deg)}}
+@keyframes smScarf{0%,100%{transform:rotate(-3deg) skewX(0deg)}50%{transform:rotate(5deg) skewX(-6deg)}}
+@keyframes smBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes smHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.06,1.03)}65%{transform:translateY(-4px) scale(.98,1.02)}100%{transform:translateY(0) scale(1)}}
+@media(max-width:899px){#snowmanWrap{right:8px;bottom:calc(var(--tab-h) + var(--safe-bot) + 4px);width:64px}}
+body.kb-open #snowmanWrap{display:none!important}
 </style>
 </head>
 <body>
 
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div id="toast"></div>
 <div id="sheetOverlay" class="sheet-overlay"></div>
 <div id="matSheet">
@@ -378,11 +407,12 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
       </div>
     </div>
     <div class="header-right">
-      <span class="ver-chip">v10.20</span>
+      <span class="ver-chip">v10.21</span>
       <button id="themeBtn" class="hdr-btn" title="Светлая / тёмная тема" aria-label="Тема">☀</button>
       <button id="resetBtn" title="Сброс">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
+      <button id="snowBtn" class="hdr-btn" title="Снег: вкл / выкл" aria-label="Снег" aria-pressed="true">❄</button>
     </div>
   </header>
 
@@ -680,8 +710,52 @@ table.ref td.num,table.ref th.num{text-align:right;font-family:var(--mono);white
   </div>
 </div>
 
+<div id="snowmanWrap" title="Снеговик Р-Сталь" role="button" tabindex="0" aria-label="Снеговик">
+  <svg id="snowmanSvg" viewBox="0 0 120 140" aria-hidden="true">
+    <defs>
+      <radialGradient id="smGrad" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="68%" stop-color="#eef5fc"/>
+        <stop offset="100%" stop-color="#cbdcf0"/>
+      </radialGradient>
+    </defs>
+    <path d="M12,134 Q36,120 60,124 Q88,118 110,134 Z" fill="url(#smGrad)"/>
+    <g id="smBody">
+      <circle cx="60" cy="103" r="24" fill="url(#smGrad)" stroke="#b8cde4" stroke-width="1"/>
+      <circle cx="60" cy="72" r="18" fill="url(#smGrad)" stroke="#b8cde4" stroke-width="1"/>
+      <circle cx="60" cy="96" r="2.2" fill="#1e293b"/>
+      <circle cx="60" cy="105" r="2.2" fill="#1e293b"/>
+      <circle cx="60" cy="114" r="2.2" fill="#1e293b"/>
+      <path d="M43,72 L24,62 M30,65 L23,56 M30,65 L21,67" stroke="#7c5338" stroke-width="2.6" stroke-linecap="round"/>
+      <g id="smArmR">
+        <path d="M77,72 L99,52 M91,59 L95,47 M91,59 L102,57" stroke="#7c5338" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <circle cx="60" cy="46" r="14" fill="url(#smGrad)" stroke="#b8cde4" stroke-width="1"/>
+      <ellipse cx="52" cy="49" rx="2.6" ry="1.6" fill="#fb7185" opacity=".55"/>
+      <ellipse cx="68" cy="49" rx="2.6" ry="1.6" fill="#fb7185" opacity=".55"/>
+      <g id="smEyes">
+        <circle cx="54.5" cy="43" r="1.9" fill="#0f172a"/>
+        <circle cx="65.5" cy="43" r="1.9" fill="#0f172a"/>
+        <circle cx="55.1" cy="42.4" r=".6" fill="#fff"/>
+        <circle cx="66.1" cy="42.4" r=".6" fill="#fff"/>
+      </g>
+      <polygon points="60,46 73,49 60,51" fill="#F97316"/>
+      <path d="M54,53 Q60,57 66,53" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+      <g id="smScarf">
+        <path d="M68,58 Q83,61 88,73 L79,76 Q75,65 65,61 Z" fill="#054DA2"/>
+        <path d="M74,60 Q82,63 85,70" fill="none" stroke="#F97316" stroke-width="2.2"/>
+      </g>
+      <rect x="46" y="56" width="28" height="6" rx="3" fill="#054DA2"/>
+      <rect x="52" y="56" width="5" height="6" fill="#F97316"/>
+      <path d="M47,36 C48,22 72,22 73,36 Z" fill="#054DA2"/>
+      <rect x="45" y="34" width="30" height="5" rx="2.5" fill="#F97316"/>
+      <circle cx="60" cy="21" r="4" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+    </g>
+  </svg>
+</div>
+
 <script>
-/* ═══ Р-сталь калькулятор v10.20 ═══ */
+/* ═══ Р-сталь калькулятор v10.21 ═══ */
 
 const materialList = [
 {name:"А12",group:"Автоматная",key:"LowCarbon"},{name:"А20",group:"Автоматная",key:"LowCarbon"},{name:"А30",group:"Автоматная",key:"LowCarbon"},{name:"А40Г",group:"Автоматная",key:"LowCarbon"},{name:"АС11",group:"Автоматная",key:"LowCarbon"},{name:"АС14",group:"Автоматная",key:"LowCarbon"},{name:"АС35Г2",group:"Автоматная",key:"LowCarbon"},{name:"АС40",group:"Автоматная",key:"LowCarbon"},{name:"АЦ40Х",group:"Автоматная",key:"LowCarbon"},
@@ -1710,7 +1784,7 @@ function buildKnowledge(){
     + `<li>Дробные размеры можно вводить и через запятую, и через точку.</li></ul>`;
 }
 
-const APP_VERSION = 'v10.20';
+const APP_VERSION = 'v10.21';
 /* ═══════════════ ОТЧЁТ НА БЛАНКЕ АО «Р-СТАЛЬ» (A4, PNG / PDF) ═══════════════ */
 const RPT = { W: 1654, H: 2339, blue: '#054DA2', ink: '#111827', ink2: '#374151', ink3: '#6B7280', line: '#C9D3E3', head: '#EAF1FB',
   F: 'Arial, "Helvetica Neue", -apple-system, "Segoe UI", Roboto, sans-serif' };
@@ -1975,6 +2049,108 @@ const mascot = {
     requestAnimationFrame(step);
   }
 };
+const snowFX = {
+  raf:0, drops:[], bursts:[], running:false, lastT:0,
+  start(){
+    const cv = q('snowCanvas');
+    if (!cv || !cv.getContext || typeof requestAnimationFrame !== 'function') return;
+    if (this.running) return;
+    this.running = true;
+    this.ctx = cv.getContext('2d');
+    this.resize();
+    if (!this._bound){
+      this._bound = true;
+      window.addEventListener('resize', () => { if (this.running) this.resize(); });
+      document.addEventListener('visibilitychange', () => {
+        if (!this.running) return;
+        if (document.hidden){ cancelAnimationFrame(this.raf); this.raf = 0; }
+        else if (!this.raf){ this.lastT = 0; this.raf = requestAnimationFrame(t => this.tick(t)); }
+      });
+    }
+    this.lastT = 0;
+    this.raf = requestAnimationFrame(t => this.tick(t));
+  },
+  stop(){
+    this.running = false;
+    if (this.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.bursts = [];
+    const cv = q('snowCanvas');
+    if (this.ctx && cv) this.ctx.clearRect(0, 0, cv.width, cv.height);
+  },
+  resize(){
+    const cv = q('snowCanvas'); if (!cv) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.w = window.innerWidth || 360;
+    this.h = window.innerHeight || 640;
+    cv.width = Math.round(this.w * dpr);
+    cv.height = Math.round(this.h * dpr);
+    if (this.ctx) this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const target = this.w < 700 ? 45 : 80;
+    while (this.drops.length < target) this.drops.push(this.makeDrop(true));
+    if (this.drops.length > target) this.drops.length = target;
+  },
+  makeDrop(randomY){
+    const layer = Math.random();
+    return {
+      x: Math.random() * (this.w || 360),
+      y: randomY ? Math.random() * (this.h || 640) : -10 - Math.random() * 20,
+      r: 1.2 + layer * 2.4,
+      vy: 26 + layer * 42,
+      vx: (Math.random() - 0.5) * 14,
+      phase: Math.random() * Math.PI * 2,
+      amp: 8 + layer * 14,
+      alpha: 0.4 + layer * 0.48,
+      crystal: layer > 0.84
+    };
+  },
+  burst(x, y){
+    if (!this.running) return;
+    for (let i = 0; i < 12; i++){
+      const a = -Math.PI * (0.1 + Math.random() * 0.8);
+      const sp = 55 + Math.random() * 95;
+      this.bursts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2 + Math.random() * 2, life: 1});
+    }
+  },
+  drawCrystal(c, x, y, r){
+    c.beginPath();
+    for (let i = 0; i < 3; i++){
+      const a = i * Math.PI / 3;
+      const dx = Math.cos(a) * r * 1.45, dy = Math.sin(a) * r * 1.45;
+      c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy);
+    }
+    c.stroke();
+  },
+  tick(now){
+    if (!this.running || !this.ctx) return;
+    const dt = this.lastT ? Math.min(0.05, (now - this.lastT) / 1000) : 0.016;
+    this.lastT = now;
+    const c = this.ctx, w = this.w, h = this.h;
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    c.clearRect(0, 0, w, h);
+    c.lineWidth = 1;
+    for (let i = 0; i < this.drops.length; i++){
+      const d = this.drops[i];
+      d.phase += dt * 1.3;
+      d.x += (d.vx + Math.sin(d.phase) * d.amp) * dt;
+      d.y += d.vy * dt;
+      if (d.y > h + 12){ Object.assign(d, this.makeDrop(false)); }
+      if (d.x < -12) d.x = w + 10; else if (d.x > w + 12) d.x = -10;
+      const col = light ? `rgba(125,185,235,${(d.alpha * 0.85).toFixed(2)})` : `rgba(235,246,255,${d.alpha.toFixed(2)})`;
+      if (d.crystal){ c.strokeStyle = col; this.drawCrystal(c, d.x, d.y, d.r); }
+      else { c.fillStyle = col; c.beginPath(); c.arc(d.x, d.y, d.r, 0, Math.PI * 2); c.fill(); }
+    }
+    for (let i = this.bursts.length - 1; i >= 0; i--){
+      const b = this.bursts[i];
+      b.vy += 170 * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt * 1.25;
+      if (b.life <= 0){ this.bursts.splice(i, 1); continue; }
+      c.fillStyle = light ? `rgba(56,152,236,${(b.life * 0.9).toFixed(2)})` : `rgba(255,255,255,${b.life.toFixed(2)})`;
+      c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill();
+    }
+    this.raf = requestAnimationFrame(t => this.tick(t));
+  }
+};
 const app = {
   mode:'bimetal', isPipe:false, runIn:false, bundle:false, selectedMat:null,
   customPitch:'', customPitchEnabled:false, _t:null, _statusExpanded:false,
@@ -1983,6 +2159,7 @@ const app = {
     materialList.forEach(m => { m._n = normSearch(m.name); m._g = normSearch(m.group); });
     q('matCountHint').textContent = `· ${materialList.length} ${pluralMarks(materialList.length)}, вкл. AISI / EN / DIN`;
     this.applyTheme(store.get().theme || 'dark');
+    this.applySnow(store.get().snow !== false);
     q('bandWidthSelect').innerHTML = '<option value="">Не задана — любая</option>'
       + BAND_WIDTHS.map(w => `<option value="${w}">${fmtWidth(w)} мм</option>`).join('');
     q('matSheet').inert = true;
@@ -1995,6 +2172,14 @@ const app = {
     q('themeBtn').textContent = th === 'light' ? '☾' : '☀';
     q('themeColorMeta').setAttribute('content', th === 'light' ? '#FFFFFF' : '#0D1117');
     this.theme = th;
+  },
+  applySnow(on){
+    this.snow = !!on;
+    document.documentElement.classList.toggle('snow-on', this.snow);
+    const btn = q('snowBtn');
+    btn.setAttribute('aria-pressed', this.snow ? 'true' : 'false');
+    btn.title = this.snow ? 'Выключить снег' : 'Включить снег';
+    if (this.snow) snowFX.start(); else snowFX.stop();
   },
   snapshot(){
     return { mode:this.mode, mat:this.selectedMat ? this.selectedMat.name : null, isPipe:this.isPipe,
@@ -2331,6 +2516,15 @@ const app = {
     q('resetBtn').addEventListener('click', () => { if (!this.selectedMat || confirm('Сбросить все поля и материал?')) this.reset(); });
     q('calcBtn').addEventListener('click', () => this.calculate(true));
     q('themeBtn').addEventListener('click', () => { const th = this.theme === 'light' ? 'dark' : 'light'; this.applyTheme(th); store.set({theme: th}); });
+    q('snowBtn').addEventListener('click', () => { this.applySnow(!this.snow); store.set({snow: this.snow}); toast(this.snow ? 'Снег включён ❄' : 'Снег выключен'); });
+    const sm = q('snowmanWrap');
+    const hopSm = () => {
+      sm.classList.remove('hop'); void sm.offsetWidth; sm.classList.add('hop');
+      const r = sm.getBoundingClientRect ? sm.getBoundingClientRect() : {left:0,top:0,width:0,height:0};
+      snowFX.burst(r.left + r.width * 0.5, r.top + r.height * 0.35);
+    };
+    sm.addEventListener('click', hopSm);
+    sm.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); hopSm(); } });
     q('shareBtn').addEventListener('click', () => this.share());
     q('logoText').addEventListener('click', () => mascot.play());
     [['bundleRow', () => this.bundle], ['customPitchToggle', () => this.customPitchEnabled], ['runInRow', () => this.runIn]].forEach(([id, on]) => {
